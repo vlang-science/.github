@@ -1,50 +1,56 @@
 # Brand Assets & Organization Avatar Setup
 
-## Unified Pixel-Art Brand Suite (128×128 Grid → 512×512 PNG & `crispEdges` SVG)
+## Unified Transparent Vector Brand Suite (Pure SVG + 512×512 Transparent PNG)
 
-All three **Vlang Science** emblems share one cohesive obsidian-navy (`#0D1321`) geometric pixel-art crest language that visually encodes our layered architecture:
+All three **Vlang Science** emblems are hand-crafted transparent-background SVGs designed to look sharp on both light and dark themes, built directly on the official [V language logo](https://github.com/vlang/v-logo) and the official [Veasel mascot](https://github.com/vlang/v-mascot/blob/add-mascot/veasel.svg):
 
 <table>
   <tr>
     <td align="center" width="33%">
       <img src="assets/vlang-science-logo.png" width="128" height="128" alt="Vlang Science org logo"><br>
       <strong>Vlang Science (Org)</strong><br>
-      <sub>Atomic orbits + hexagonal tensor crest</sub>
+      <sub>Official Veasel + V + unifying science orbits</sub>
     </td>
     <td align="center" width="33%">
       <img src="assets/vsl-logo.png" width="128" height="128" alt="VSL logo"><br>
       <strong>VSL</strong><br>
-      <sub>Interlocking atomic orbits &amp; scientific core</sub>
+      <sub>Official V + interlaced 3-fold atomic orbits</sub>
     </td>
     <td align="center" width="33%">
       <img src="assets/vtl-logo.png" width="128" height="128" alt="VTL logo"><br>
       <strong>VTL</strong><br>
-      <sub>Hexagonal N-D tensor &amp; neural circuit</sub>
+      <sub>Official V + 3D isometric tensor cube &amp; slice</sub>
     </td>
   </tr>
 </table>
 
-- **Organization:** [`assets/vlang-science-logo.png`](assets/vlang-science-logo.png) · [`assets/vlang-science-logo.svg`](assets/vlang-science-logo.svg)
-- **VSL:** [`assets/vsl-logo.png`](assets/vsl-logo.png) · [`assets/vsl-logo.svg`](assets/vsl-logo.svg)
-- **VTL:** [`assets/vtl-logo.png`](assets/vtl-logo.png) · [`assets/vtl-logo.svg`](assets/vtl-logo.svg)
+- **Organization:** [`assets/vlang-science-logo.svg`](assets/vlang-science-logo.svg) · [`assets/vlang-science-logo.png`](assets/vlang-science-logo.png)
+- **VSL:** [`assets/vsl-logo.svg`](assets/vsl-logo.svg) · [`assets/vsl-logo.png`](assets/vsl-logo.png)
+- **VTL:** [`assets/vtl-logo.svg`](assets/vtl-logo.svg) · [`assets/vtl-logo.png`](assets/vtl-logo.png)
 
-### Palette
+### Palette (Light & Dark Mode Compatible, Transparent Background)
 
 | Role | Hex |
 |---|---|
-| Obsidian-navy background | `#0D1321` |
-| V-blue primary | `#3B82F6` |
-| V-blue deep fold | `#1E3A8A` |
-| Atomic orbital mint | `#4ADE80` |
-| Orbital & tensor cyan | `#38BDF8` |
-| Orbital violet | `#A78BFA` |
-| Tensor spark coral-gold | `#FB923C` |
+| V-blue left arm (official `v-logo`) | `#6998D4` → `#4A79B8` |
+| V-blue right arm (official `v-logo`) | `#516E94` → `#3B5373` |
+| Veasel coat & inner ear (`veasel.svg`) | `#4B6C88` / `#90B8DB` / `#304557` |
+| VSL atomic mint | `#7EE29A` → `#47C27E` |
+| VSL atomic teal | `#5CD6C7` → `#2AA9A1` |
+| Shared scientific indigo-violet | `#8B74D6` → `#654EB3` |
+| VTL tensor cyan | `#4CC9F0` → `#1E9ED8` |
+| VTL tensor coral | `#FF8A6B` → `#E45C3E` |
+
+### Attribution & Licensing
+
+- **V logo geometry** adapted from [`vlang/v-logo`](https://github.com/vlang/v-logo) (MIT License, Copyright © 2019 Don Alfons Nisnoni).
+- **Veasel mascot** (`vlang-science-logo`) incorporates [`vlang/v-mascot/veasel.svg`](https://github.com/vlang/v-mascot/blob/add-mascot/veasel.svg) (CC BY-NC 4.0).
 
 ## Setting the Organization Avatar (Manual Web UI Upload)
 
 GitHub's REST API (`PATCH /orgs/vlang-science`) and GraphQL API do not expose a programmatic endpoint to upload or change an organization's avatar. Organization avatars must be uploaded through the GitHub web UI by an organization owner:
 
-1. Locate [`assets/vlang-science-logo.png`](assets/vlang-science-logo.png) (`512x512` PNG).
+1. Locate [`assets/vlang-science-logo.png`](assets/vlang-science-logo.png) (`512x512` transparent PNG).
 2. Open **Organization Profile Settings**:
    <https://github.com/organizations/vlang-science/settings/profile>
 3. Under **Profile picture**, click **Upload new picture** and select `assets/vlang-science-logo.png`.

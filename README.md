@@ -1,11 +1,11 @@
 # `vlang-science/.github`
 
-Organization-wide profile, pixel-art brand assets, community health standards, and default issue/PR templates for [**Vlang Science**](https://github.com/vlang-science).
+Organization-wide profile, transparent vector brand assets, community health standards, and default issue/PR templates for [**Vlang Science**](https://github.com/vlang-science).
 
 ## Contents
 
 - [`profile/README.md`](profile/README.md) — Organization profile displayed on <https://github.com/vlang-science>
-- [`assets/`](assets/) — Unified 128×128 pixel-art brand suite (`vlang-science-logo`, `vsl-logo`, `vtl-logo` in PNG + `crispEdges` SVG)
+- [`assets/`](assets/) — Transparent vector brand suite built from official `v-logo` & `veasel` (`vlang-science-logo`, `vsl-logo`, `vtl-logo` in SVG + 512×512 PNG)
 - [`ASSETS.md`](ASSETS.md) — Logo specification and organization avatar setup instructions
 - [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) — Contributor Covenant v2.1
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — Organization-wide contribution, DangerJS issue-linkage, formatting, and testing standards

@@ -4,7 +4,7 @@
       src="../assets/vlang-science-logo.png"
       width="172"
       height="172"
-      alt="Vlang Science pixel-art emblem"
+      alt="Vlang Science emblem"
     >
   </p>
   <h1>Vlang Science</h1>
@@ -46,7 +46,7 @@
     <td align="center" width="50%" valign="top">
       <p>
         <a href="https://github.com/vlang-science/vsl">
-          <img src="../assets/vsl-logo.png" width="112" height="112" alt="VSL pixel-art logo">
+          <img src="../assets/vsl-logo.png" width="112" height="112" alt="VSL logo">
         </a>
       </p>
       <h3><a href="https://github.com/vlang-science/vsl">vlang-science/vsl</a></h3>
@@ -64,7 +64,7 @@
     <td align="center" width="50%" valign="top">
       <p>
         <a href="https://github.com/vlang-science/vtl">
-          <img src="../assets/vtl-logo.png" width="112" height="112" alt="VTL pixel-art logo">
+          <img src="../assets/vtl-logo.png" width="112" height="112" alt="VTL logo">
         </a>
       </p>
       <h3><a href="https://github.com/vlang-science/vtl">vlang-science/vtl</a></h3>
