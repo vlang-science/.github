@@ -5,7 +5,7 @@ Organization-wide profile, pixel-art brand assets, community health standards, a
 ## Contents
 
 - [`profile/README.md`](profile/README.md) — Organization profile displayed on <https://github.com/vlang-science>
-- [`assets/`](assets/) — Pixel-art logo ([`vlang-science-logo.svg`](assets/vlang-science-logo.svg), [`vlang-science-logo.png`](assets/vlang-science-logo.png))
+- [`assets/`](assets/) — Unified 128×128 pixel-art brand suite (`vlang-science-logo`, `vsl-logo`, `vtl-logo` in PNG + `crispEdges` SVG)
 - [`ASSETS.md`](ASSETS.md) — Logo specification and organization avatar setup instructions
 - [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) — Contributor Covenant v2.1
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — Organization-wide contribution, DangerJS issue-linkage, formatting, and testing standards
