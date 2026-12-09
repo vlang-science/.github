@@ -21,7 +21,7 @@ Thank you for your interest in contributing to **Vlang Science** (`https://githu
    - `Part of #123`
    - `vlang-science/vsl#123` or a full GitHub issue URL
 
-   Bare `#123` references, issue numbers in PR titles only, or references inside HTML comments (`<!-- ... -->`) do not satisfy the check. PRs without a valid linked issue fail CI automatically.
+   Bare `#123` references, issue numbers in PR titles only, or references inside HTML comments (`<!-- ... -->`) do not satisfy the check. Newly opened pull requests without a valid linked issue are **automatically closed** with instructions on how to open or reference an issue (automated dependency bots such as `dependabot[bot]` are exempt), and any PR missing a valid link also fails the `Danger PR checks` CI gate.
 
 ---
 
