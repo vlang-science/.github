@@ -1,0 +1,65 @@
+name: "🐛 Bug Report"
+description: Report a bug in a Vlang Science repository
+title: "(short issue description)"
+labels: [bug]
+assignees: []
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: What is the problem? A clear and concise description of the bug.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current Behavior
+      description: |
+        What actually happened? Please include full compiler errors, runtime panics,
+        stack traces, and relevant logs.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction Steps
+      description: |
+        Provide a self-contained, minimal V snippet that reproduces the bug.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Possible Solution
+      description: Optional suggestion for fixing the bug.
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: V version
+      description: Run `v version` after updating with `v up`.
+    validations:
+      required: true
+  - type: input
+    id: tool-version
+    attributes:
+      label: Repository version or commit SHA
+      description: Please provide the tag, branch, or commit SHA you are using.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment details
+      description: OS, architecture, backend flags (`-d cuda`, `-d vulkan`, `-d vsl_lapack_lapacke`), or `v doctor` output.
+    validations:
+      required: true

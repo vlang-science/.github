@@ -1,0 +1,20 @@
+name: "📚 Documentation"
+description: Suggest an improvement or correction to documentation or examples
+title: "docs: (short description)"
+labels: [documentation]
+assignees: []
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Documentation Issue or Improvement
+      description: Describe what is missing, unclear, or outdated and where it lives.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested Update
+      description: Optional draft text, example snippet, or links.
+    validations:
+      required: false

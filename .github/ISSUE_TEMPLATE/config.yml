@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "💬 VSL Discussions (Q&A)"
+    url: https://github.com/vlang-science/vsl/discussions
+    about: Ask questions or discuss scientific computing topics in vlang-science/vsl
+  - name: "💬 VTL Discussions (Q&A)"
+    url: https://github.com/vlang-science/vtl/discussions
+    about: Ask questions or discuss tensors, autograd, and ML topics in vlang-science/vtl
+  - name: "🗺️ Vlang ML Roadmap"
+    url: https://github.com/orgs/vlang-science/projects/1
+    about: Track open and planned machine learning work across vlang-science
