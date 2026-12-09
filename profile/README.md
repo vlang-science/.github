@@ -27,7 +27,7 @@
 
 | Repository | Role | Highlights |
 |---|---|---|
-| [**vlang-science/vsl**](https://github.com/vlang-science/vsl) | **V Scientific Library (VSL)** — Numerical & accelerator foundation | Linear algebra (`blas/`, `lapack/`, `la/`), statistics, distributions, special functions, root finding, numerical integration, ODEs, plotting (`vcl/`), and optional CUDA / Vulkan / OpenCL backends |
+| [**vlang-science/vsl**](https://github.com/vlang-science/vsl) | **V Scientific Library (VSL)** — Numerical & accelerator foundation | Linear algebra (`blas/`, `lapack/`, `la/`), statistics, distributions, special functions, root finding, numerical integration, ODEs, plotting (`plot/`), and optional CUDA / Vulkan / OpenCL (`vcl/`) backends |
 | [**vlang-science/vtl**](https://github.com/vlang-science/vtl) | **V Tensor Library (VTL)** — N-D tensors, autograd & ML | NumPy-style N-dimensional `Tensor[T]`, reverse-mode `autograd`, `nn` layers/models/losses/optimizers, `.npy`/`.npz` I/O, datasets, and VSL-backed CPU/CUDA/Vulkan compute paths |
 
 ### Layered Architecture
