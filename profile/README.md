@@ -105,6 +105,12 @@
 
 ---
 
+## Built with Vlang Science
+
+- **[`james-yusuke/llama.v`](https://github.com/james-yusuke/llama.v)** (MIT) — Pure-V LLM inference CLI for GGUF v3 models (Llama, Qwen2, Qwen3, Qwen3-MoE, and Qwen3.5 Gated DeltaNet) supporting `F32`/`F16`/`Q4_0`/`Q4_1`/`Q8_0`/`Q4_K`/`Q5_K`/`Q6_K` weights on CPU (`vtl`, `vtl.la`) and Vulkan GPUs (`vtl.VulkanTensor`, `vtl.gemm_vulkan`, and `vsl.vulkan` compute pipelines on Linux & macOS MoltenVK).
+
+---
+
 ## Roadmaps & GitHub Projects
 
 Every issue across `vsl` and `vtl` is organized across our public organization-wide GitHub Projects:
