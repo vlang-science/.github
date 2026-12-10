@@ -26,6 +26,7 @@
     <img src="https://img.shields.io/badge/License-MIT-A78BFA?style=flat" alt="MIT License">
   </p>
   <p>
+    <a href="https://vlang-science.github.io/"><strong>Portal</strong></a> ·
     <a href="https://github.com/vlang-science/vsl"><strong>VSL</strong></a> ·
     <a href="https://github.com/vlang-science/vtl"><strong>VTL</strong></a> ·
     <a href="https://vlang-science.github.io/vsl/">VSL Docs</a> ·
@@ -160,7 +161,7 @@ fn main() {
 
 We welcome contributions from the V, scientific computing, and machine learning communities!
 
-1. **Issue-First Policy (Enforced by DangerJS):** Open or claim an existing issue before submitting a pull request. Every PR description must explicitly link an issue (`Closes #123`, `Fixes #123`, `Resolves #123`, `Refs #123`, or `Part of #123`).
+1. **Issue-First Policy (Enforced by DangerJS & Auto-Close):** Open or claim an existing issue before submitting a pull request. Every PR description must explicitly link an issue (`Closes #123`, `Fixes #123`, `Resolves #123`, `Refs #123`, or `Part of #123`); newly opened PRs without a linked issue are automatically closed (exempting bots such as `dependabot[bot]`).
 2. **Architectural Cohesion:** Extend canonical existing modules documented in each repository's `AGENTS.md` and `docs/ARCHITECTURE.md` rather than introducing unapproved top-level directories.
 3. **Quality Gates:** Format with `v fmt`, document every public symbol (`tools/audit_public_docs.py`), add focused `*_test.v` coverage, and back performance claims with reproducible `-prod` benchmarks.
 
