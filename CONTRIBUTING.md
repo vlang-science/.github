@@ -1,6 +1,6 @@
 # Contributing to Vlang Science
 
-Thank you for your interest in contributing to **Vlang Science** (`https://github.com/vlang-science`)! These guidelines apply across our repositories — including [`vlang-science/vsl`](https://github.com/vlang-science/vsl) and [`vlang-science/vtl`](https://github.com/vlang-science/vtl) — and complement each repository's local `CONTRIBUTING.md` and `AGENTS.md`.
+Thank you for your interest in contributing to **Vlang Science** (`https://github.com/vlang-science`)! These guidelines apply across our repositories — including [`vlang-science/vsl`](https://github.com/vlang-science/vsl), [`vlang-science/vtl`](https://github.com/vlang-science/vtl), [`vlang-science/vql`](https://github.com/vlang-science/vql), and [`vlang-science/vpqc`](https://github.com/vlang-science/vpqc) — and complement each repository's local `CONTRIBUTING.md` and `AGENTS.md`.
 
 ---
 
@@ -12,7 +12,9 @@ Thank you for your interest in contributing to **Vlang Science** (`https://githu
    - [Vlang ML Roadmap (Project #1)](https://github.com/orgs/vlang-science/projects/1)
    - [VSL Scientific Computing & Numerics (Project #2)](https://github.com/orgs/vlang-science/projects/2)
    - [VTL Core, NumPy Parity & Tooling (Project #3)](https://github.com/orgs/vlang-science/projects/3)
-2. If no matching issue exists, open one in the target repository (`vsl` or `vtl`) using its issue templates so maintainers can align on scope, API design, and module placement.
+   - [VQL Quantum Computing & QEC (Project #4)](https://github.com/orgs/vlang-science/projects/4)
+   - [VPQC Post-Quantum Cryptography & Security (Project #5)](https://github.com/orgs/vlang-science/projects/5)
+2. If no matching issue exists, open one in the target repository (`vsl`, `vtl`, `vql`, or `vpqc`) using its issue templates so maintainers can align on scope, API design, and module placement.
 3. **DangerJS Enforcement:** Every pull request description must contain a closing or reference keyword followed by an issue reference, for example:
    - `Closes #123`
    - `Fixes #123`
@@ -29,8 +31,10 @@ Thank you for your interest in contributing to **Vlang Science** (`https://githu
 
 - **VSL (`vlang-science/vsl`)** owns numerical computing, linear algebra, statistics, probability distributions, special functions, solvers, plotting, and low-level accelerator backends (`cuda/`, `vulkan/`, `vcl/`, `compute/`).
 - **VTL (`vlang-science/vtl`)** owns N-dimensional tensors, reverse-mode autograd, neural networks (`nn/`), losses, optimizers, datasets, and `.npy`/`.npz` I/O.
+- **VQL (`vlang-science/vql`)** owns Pure-V quantum circuits (`core/`), OOM-guarded simulators (`sim/`), QIS metrics (`qis/`), quantum algorithms (`algo/`), and QEC codes/decoders (`qec/`) with `dependencies: []`.
+- **VPQC (`vlang-science/vpqc`)** owns Pure-V NIST post-quantum cryptography (`mlkem/`, `mldsa/`, `slhdsa/`, `hybrid/`, `envelope/`, `codec/`, `subtle/`, `migration/`) under strict cryptographic isolation (`dependencies: []` — **never** import `vsl`, `vtl`, or `vql`).
 - **Do not create new top-level directories or nested `v.mod` submodules** unless explicitly approved in the linked issue. Place new functionality inside the canonical module where it belongs.
-- Keep conditional backend code (`_d_<flag>.v`) paired with matching `_notd_<flag>.v` stubs so default CPU builds always compile.
+- Keep conditional backend or FFI code (`_d_<flag>.v`) paired with matching `_notd_<flag>.v` stubs so default pure-V CPU builds always compile.
 
 ---
 
@@ -68,7 +72,7 @@ systemd-run --user --scope --quiet \
 
 ## 4. Pull Request Workflow
 
-1. Fork the target repository (`vlang-science/vsl` or `vlang-science/vtl`) and branch from an up-to-date `main`.
+1. Fork the target repository (`vsl`, `vtl`, `vql`, or `vpqc`) and branch from an up-to-date `main`.
 2. Write commits, PR titles, PR descriptions, and documentation in **English**.
 3. Keep PRs focused on a single issue and include test coverage for all `.v` changes.
 4. Fill out the PR template completely and ensure all required status checks (`Danger PR checks`, CI gates, lint/doc checks) pass before requesting review.
