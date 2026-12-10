@@ -212,7 +212,7 @@ import vtl.autograd
 fn main() {
 	mut ctx := autograd.ctx[f64]()
 	x := ctx.variable(vtl.from_array([1.0, 2.0, 3.0, 4.0], [2, 2])!)
-	y := x.mul(x)!
+	y := x.multiply(x)!
 	println(y.value)
 }
 ```
