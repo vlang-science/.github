@@ -5,8 +5,9 @@ Organization-wide profile, transparent vector brand assets, community health sta
 ## Contents
 
 - [`profile/README.md`](profile/README.md) — Organization profile displayed on <https://github.com/vlang-science>
-- [`assets/`](assets/) — Transparent vector brand suite built from official `v-logo` & `veasel` (`vlang-science-logo`, `vsl-logo`, `vtl-logo`, `vql-logo`, `vpqc-logo`, `langchainv-logo`, `vdl-logo`, `vsciml-logo`, `studio-logo`, `science-mcp-logo`, `vsim-logo`, and `schrodingers-veasel` in SVG + PNG)
+- [`assets/`](assets/) — Transparent vector brand suite built from official `v-logo` & `veasel` (`vlang-science-logo`, `vsl-logo`, `vtl-logo`, `vql-logo`, `vpqc-logo`, `langchainv-logo`, `vdl-logo`, `vsciml-logo`, `studio-logo`, `science-mcp-logo`, `vsim-logo`, `llama-v-logo`, and `schrodingers-veasel` in SVG + PNG)
 - [`ASSETS.md`](ASSETS.md) — Logo specification and organization avatar setup instructions
+- [`TEAMS.md`](TEAMS.md) — Official GitHub Teams, maintainership governance, creator leadership & attribution, and contributor access progression
 - [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) — Contributor Covenant v2.1
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — Organization-wide contribution, DangerJS issue-linkage, module boundaries, formatting, and testing standards
 - [`RESPONSIBLE_AI.md`](RESPONSIBLE_AI.md) — Responsible AI, prompt-injection defense, sandbox (`studio`/`science-mcp`), and physical actuation (`vsim`) safety policy
@@ -31,5 +32,6 @@ Organization-wide profile, transparent vector brand assets, community health sta
 - [**vlang-science/studio**](https://github.com/vlang-science/studio) — Vlang Science Studio: Sandboxed Reactive Notebooks (`v0.1.0`)
 - [**vlang-science/science-mcp**](https://github.com/vlang-science/science-mcp) — Science MCP: Bounded Agent Tools & Official Skills (`v0.1.0`)
 - [**vlang-science/vsim**](https://github.com/vlang-science/vsim) — VSim: Rigid-Body Physics, Robotics Control & RL (`v0.1.0`)
+- [**vlang-science/llama.v**](https://github.com/vlang-science/llama.v) — Native LLM & Multimodal GGUF Inference Engine in V (created & maintained by [@james-yusuke](https://github.com/james-yusuke))
 - [**vlang-science/vlang-science.github.io**](https://github.com/vlang-science/vlang-science.github.io) — Unified Documentation Portal
-- Projects: [**#1 Vlang ML Roadmap**](https://github.com/orgs/vlang-science/projects/1) · [**#2 VSL**](https://github.com/orgs/vlang-science/projects/2) · [**#3 VTL**](https://github.com/orgs/vlang-science/projects/3) · [**#4 VQL**](https://github.com/orgs/vlang-science/projects/4) · [**#5 VPQC**](https://github.com/orgs/vlang-science/projects/5) · [**#6 LangChainV**](https://github.com/orgs/vlang-science/projects/6) · [**#7 VDL & VSciML**](https://github.com/orgs/vlang-science/projects/7) · [**#8 Studio, Science MCP & VSim**](https://github.com/orgs/vlang-science/projects/8)
+- Projects: [**#1 Vlang ML Roadmap**](https://github.com/orgs/vlang-science/projects/1) · [**#2 VSL**](https://github.com/orgs/vlang-science/projects/2) · [**#3 VTL**](https://github.com/orgs/vlang-science/projects/3) · [**#4 VQL**](https://github.com/orgs/vlang-science/projects/4) · [**#5 VPQC**](https://github.com/orgs/vlang-science/projects/5) · [**#6 LangChainV**](https://github.com/orgs/vlang-science/projects/6) · [**#7 VDL & VSciML**](https://github.com/orgs/vlang-science/projects/7) · [**#8 Studio, Science MCP & VSim**](https://github.com/orgs/vlang-science/projects/8) · [**#9 llama.v & Native AI Inference**](https://github.com/orgs/vlang-science/projects/9)

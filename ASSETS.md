@@ -68,6 +68,13 @@ All **Vlang Science** emblems and mascot illustrations are hand-crafted transpar
       <sub>Official V + closed-loop control ring &amp; kinematic linkage</sub>
     </td>
     <td align="center" width="33%">
+      <img src="assets/llama-v-logo.png" width="128" height="128" alt="llama.v logo"><br>
+      <strong>llama.v</strong><br>
+      <sub>Official V + geometric llama inference crest &amp; token-stream wave</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="3">
       <img src="assets/schrodingers-veasel.png" width="128" height="128" alt="Schrödinger's Veasel quantum superposition artwork"><br>
       <strong>Schrödinger's Veasel</strong><br>
       <sub>Official Veasel in an open isometric quantum crate (<code>|0⟩ + |1⟩</code>)</sub>
@@ -86,6 +93,7 @@ All **Vlang Science** emblems and mascot illustrations are hand-crafted transpar
 - **Studio:** [`assets/studio-logo.svg`](assets/studio-logo.svg) · [`assets/studio-logo.png`](assets/studio-logo.png)
 - **Science MCP:** [`assets/science-mcp-logo.svg`](assets/science-mcp-logo.svg) · [`assets/science-mcp-logo.png`](assets/science-mcp-logo.png)
 - **VSim:** [`assets/vsim-logo.svg`](assets/vsim-logo.svg) · [`assets/vsim-logo.png`](assets/vsim-logo.png)
+- **llama.v:** [`assets/llama-v-logo.svg`](assets/llama-v-logo.svg) · [`assets/llama-v-logo.png`](assets/llama-v-logo.png)
 - **Schrödinger's Veasel (VQL Mascot Artwork):** [`assets/schrodingers-veasel.svg`](assets/schrodingers-veasel.svg) · [`assets/schrodingers-veasel.png`](assets/schrodingers-veasel.png) (`640×640` transparent PNG)
 
 ### Palette (Light & Dark Mode Compatible, Transparent Background)
@@ -113,12 +121,13 @@ All **Vlang Science** emblems and mascot illustrations are hand-crafted transpar
 | Studio coral / amber / teal | `#FB923C` → `#EA580C` / `#FBBF24` → `#D97706` / `#2DD4BF` → `#059669` |
 | Science MCP cyan / indigo / emerald | `#22D3EE` → `#0891B2` / `#818CF8` → `#4F46E5` / `#34D399` → `#059669` |
 | VSim cobalt / signal coral / emerald | `#60A5FA` → `#2563EB` / `#FB7185` → `#E11D48` / `#4ADE80` → `#16A34A` |
+| llama.v amber / rose coral / magenta | `#FBBF24` → `#F97316` / `#FB7185` → `#E11D48` / `#F472B6` → `#C026D3` |
 
 ### Attribution & Licensing
 
-- **V logo geometry** (`vlang-science-logo`, `vsl-logo`, `vtl-logo`, `vql-logo`, `vpqc-logo`, `langchainv-logo`, `vdl-logo`, `vsciml-logo`, `studio-logo`, `science-mcp-logo`, `vsim-logo`) adapted from [`vlang/v-logo`](https://github.com/vlang/v-logo) (MIT License, Copyright © 2019 Don Alfons Nisnoni).
+- **V logo geometry** (`vlang-science-logo`, `vsl-logo`, `vtl-logo`, `vql-logo`, `vpqc-logo`, `langchainv-logo`, `vdl-logo`, `vsciml-logo`, `studio-logo`, `science-mcp-logo`, `vsim-logo`, `llama-v-logo`) adapted from [`vlang/v-logo`](https://github.com/vlang/v-logo) (MIT License, Copyright © 2019 Don Alfons Nisnoni).
 - **Veasel mascot** (`vlang-science-logo`, `schrodingers-veasel`) incorporates [`vlang/v-mascot/veasel.svg`](https://github.com/vlang/v-mascot/blob/add-mascot/veasel.svg) (CC BY-NC 4.0).
-- **Project-specific SVG & PNG emblems** (`vsl-logo.*`, `vtl-logo.*`, `vql-logo.*`, `vpqc-logo.*`, `langchainv-logo.*`, `vdl-logo.*`, `vsciml-logo.*`, `studio-logo.*`, `science-mcp-logo.*`, `vsim-logo.*`) are published under the MIT License as part of `vlang-science/.github`.
+- **Project-specific SVG & PNG emblems** (`vsl-logo.*`, `vtl-logo.*`, `vql-logo.*`, `vpqc-logo.*`, `langchainv-logo.*`, `vdl-logo.*`, `vsciml-logo.*`, `studio-logo.*`, `science-mcp-logo.*`, `vsim-logo.*`, `llama-v-logo.*`) are published under the MIT License as part of `vlang-science/.github`.
 
 ## Setting the Organization Avatar (Manual Web UI Upload)
 
