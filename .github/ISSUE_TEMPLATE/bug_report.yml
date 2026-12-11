@@ -46,20 +46,20 @@ body:
     id: version
     attributes:
       label: V version
-      description: Run `v version` after updating with `v up`.
+      description: Run `v version` (baseline is V 0.5.3+).
     validations:
       required: true
   - type: input
     id: tool-version
     attributes:
       label: Repository version or commit SHA
-      description: Please provide the tag, branch, or commit SHA you are using.
+      description: Please provide the repository (`vsl`, `vtl`, `vql`, `vpqc`, `langchainv`, `vdl`, `vsciml`, `studio`, `science-mcp`, `vsim`), tag, or commit SHA.
     validations:
       required: true
   - type: textarea
     id: environment
     attributes:
       label: Environment details
-      description: OS, architecture, backend flags (`-d cuda`, `-d vulkan`, `-d vsl_lapack_lapacke`), or `v doctor` output.
+      description: OS, architecture, backend flags (`-d cuda`, `-d vulkan`, `-d vsl_lapack_lapacke`, `-d vpqc_slhdsa_openssl`), or `v doctor` output.
     validations:
       required: true

@@ -15,24 +15,24 @@ body:
     id: use-case
     attributes:
       label: Use Case
-      description: Why do you need this feature and what scientific or ML workflow does it enable?
+      description: Why do you need this feature and what scientific, AI, quantum, cryptographic, or simulation workflow does it enable?
     validations:
       required: true
   - type: textarea
     id: module-placement
     attributes:
-      label: Proposed Module Placement & API
+      label: Proposed Repository, Module Placement & Safety Impact
       description: |
-        Which repository (`vlang-science/vsl` or `vlang-science/vtl`) and existing module
-        should own this feature? Please avoid proposing unnecessary top-level directories
-        or nested `v.mod` submodules.
+        Which repository (`vsl`, `vtl`, `vql`, `vpqc`, `langchainv`, `vdl`, `vsciml`, `studio`, `science-mcp`, `vsim`)
+        and existing module should own this feature? Confirm zero circular dependencies, `vlib` reuse, and adherence
+        to safety boundaries (`vpqc` isolation, `studio`/`science-mcp` sandboxing, `vsim` simulation-only default).
     validations:
       required: true
   - type: textarea
     id: other
     attributes:
       label: Alternatives & Context
-      description: Alternative designs, references (SciPy/GSL/NumPy/PyTorch), or benchmarks.
+      description: Alternative designs, standards/references (NIST, IETF, SciPy/NumPy/PyTorch/Polars/SciML/Stim), or benchmarks.
     validations:
       required: false
   - type: checkboxes

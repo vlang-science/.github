@@ -7,14 +7,16 @@ A bare #123 or a PR number in the title does not count. Text inside HTML comment
 Closes #
 
 ## Summary
-<!-- Describe what this PR changes, why it is needed, and any relevant GitHub Project context. -->
+<!-- Describe what this PR changes, why it is needed, and any relevant GitHub Project (#1–#8) context. -->
 
-## Architecture & Module Placement
-- [ ] This change fits into canonical existing modules (no unnecessary new top-level directories or nested `v.mod` submodules).
-- [ ] Paired `_d_*` / `_notd_*` stubs remain synchronized (if touching conditional backend code).
+## Architecture, Isolation & Safety Boundaries
+- [ ] This change fits into canonical existing modules (no unnecessary new top-level directories, nested `v.mod` submodules, or circular DAG dependencies).
+- [ ] V `0.5.3+` `vlib` primitives were reused where applicable before adding custom code.
+- [ ] Paired `_d_*` / `_notd_*` stubs remain synchronized (if touching conditional backend/FFI code).
+- [ ] Security & safety defaults preserved (`vpqc` `dependencies: []` & `libcrypto_count=0` + no unaudited crypto default; `studio`/`science-mcp` no default arbitrary exec; `vsim` simulation-only hardware interlock).
 
 ## Verification Checklist
 - [ ] `v fmt -verify` passes on changed `.v` files
-- [ ] `python3 tools/audit_public_docs.py --summary` reports `missing_public_docs=0`
-- [ ] Targeted `v test` passes locally (no chained `or { return }` blocks inside a single `fn test_*`)
-- [ ] Documentation / examples updated where public behavior changed
+- [ ] Public doc audit reports `missing_public_docs=0` (`tools/audit_public_docs.py` or `scripts/audit_public_docs.py`)
+- [ ] Targeted `v test` passes locally (one failure mode per `fn test_*`, no chained `or { return }` blocks)
+- [ ] Documentation / examples / honest maturity labels updated where public behavior changed
