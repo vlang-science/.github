@@ -1,8 +1,8 @@
 # Brand Assets & Organization Avatar Setup
 
-## Unified Transparent Vector Brand Suite (Pure SVG + 512×512 Transparent PNG)
+## Unified Transparent Vector Brand Suite (Pure SVG + Transparent PNG)
 
-All five **Vlang Science** emblems are hand-crafted transparent-background SVGs designed to look sharp on both light and dark themes, built directly on the official [V language logo](https://github.com/vlang/v-logo) and (for the organization emblem) the official [Veasel mascot](https://github.com/vlang/v-mascot/blob/add-mascot/veasel.svg):
+All **Vlang Science** emblems and mascot illustrations are hand-crafted transparent-background SVGs designed to look sharp on both light and dark themes, built directly on the official [V language logo](https://github.com/vlang/v-logo) and (for the organization emblem and Schrödinger's Veasel artwork) the official [Veasel mascot](https://github.com/vlang/v-mascot/blob/add-mascot/veasel.svg):
 
 <table>
   <tr>
@@ -34,7 +34,9 @@ All five **Vlang Science** emblems are hand-crafted transparent-background SVGs 
       <sub>Official V + geometric lattice shield &amp; key-bridge crest</sub>
     </td>
     <td align="center" width="33%">
-      <sub>All assets ship as scalable SVG + 512×512 transparent PNG</sub>
+      <img src="assets/schrodingers-veasel.png" width="128" height="128" alt="Schrödinger's Veasel quantum superposition artwork"><br>
+      <strong>Schrödinger's Veasel</strong><br>
+      <sub>Official Veasel in an open isometric quantum crate (<code>|0⟩ + |1⟩</code>)</sub>
     </td>
   </tr>
 </table>
@@ -44,6 +46,7 @@ All five **Vlang Science** emblems are hand-crafted transparent-background SVGs 
 - **VTL:** [`assets/vtl-logo.svg`](assets/vtl-logo.svg) · [`assets/vtl-logo.png`](assets/vtl-logo.png)
 - **VQL:** [`assets/vql-logo.svg`](assets/vql-logo.svg) · [`assets/vql-logo.png`](assets/vql-logo.png)
 - **VPQC:** [`assets/vpqc-logo.svg`](assets/vpqc-logo.svg) · [`assets/vpqc-logo.png`](assets/vpqc-logo.png)
+- **Schrödinger's Veasel (VQL Mascot Artwork):** [`assets/schrodingers-veasel.svg`](assets/schrodingers-veasel.svg) · [`assets/schrodingers-veasel.png`](assets/schrodingers-veasel.png) (`640×640` transparent PNG)
 
 ### Palette (Light & Dark Mode Compatible, Transparent Background)
 
@@ -67,7 +70,7 @@ All five **Vlang Science** emblems are hand-crafted transparent-background SVGs 
 ### Attribution & Licensing
 
 - **V logo geometry** (`vlang-science-logo`, `vsl-logo`, `vtl-logo`, `vql-logo`, `vpqc-logo`) adapted from [`vlang/v-logo`](https://github.com/vlang/v-logo) (MIT License, Copyright © 2019 Don Alfons Nisnoni).
-- **Veasel mascot** (`vlang-science-logo`) incorporates [`vlang/v-mascot/veasel.svg`](https://github.com/vlang/v-mascot/blob/add-mascot/veasel.svg) (CC BY-NC 4.0).
+- **Veasel mascot** (`vlang-science-logo`, `schrodingers-veasel`) incorporates [`vlang/v-mascot/veasel.svg`](https://github.com/vlang/v-mascot/blob/add-mascot/veasel.svg) (CC BY-NC 4.0).
 - **Project-specific SVG & PNG emblems** (`vsl-logo.*`, `vtl-logo.*`, `vql-logo.*`, `vpqc-logo.*`) are published under the MIT License as part of `vlang-science/.github`.
 
 ## Setting the Organization Avatar (Manual Web UI Upload)

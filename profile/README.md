@@ -269,3 +269,24 @@ We welcome contributions from the V, scientific computing, machine learning, qua
 
 Read our organization-wide standards:
 - [Contributing Guide](../CONTRIBUTING.md) · [Brand Assets](../ASSETS.md) · [Code of Conduct](../CODE_OF_CONDUCT.md) · [Security Policy](../SECURITY.md) · [Support Guide](../SUPPORT.md)
+
+---
+
+<div align="center">
+  <p>
+    <a href="https://vlang-science.github.io/vql/">
+      <img
+        src="../assets/schrodingers-veasel.png"
+        width="164"
+        height="164"
+        alt="Schrödinger's Veasel peeking out of an open quantum box in |0⟩ and |1⟩ superposition"
+      >
+    </a>
+  </p>
+  <p>
+    <sub>
+      <strong>Schrödinger's Veasel</strong> — simultaneously in <code>|0⟩</code> and <code>|1⟩</code> until <code>vql.measure()</code> collapses the state.
+      (<a href="../ASSETS.md">Brand Assets &amp; Veasel CC BY-NC 4.0 attribution</a>)
+    </sub>
+  </p>
+</div>
