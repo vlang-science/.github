@@ -194,6 +194,23 @@ def check_v_module(report: RepoReport, root: Path, run_local_gates: bool) -> Non
             logo_file_ok,
             f"README logo='{matched_logo}' file_exists={logo_file_ok}" if matched_logo else f"README missing local SVG/PNG logo reference (expected assets/{name}-logo.svg)",
         )
+        svg_candidate = root / "assets" / f"{name}-logo.svg"
+        if not svg_candidate.exists() and is_legacy_vsl_vtl:
+            svg_candidate = root / "static" / f"{name}-logo.svg"
+        if svg_candidate.exists():
+            svg_txt = read_text(svg_candidate)
+            svg_hygiene = (
+                "<title" in svg_txt
+                and "<desc" in svg_txt
+                and 'viewBox="0 0 ' in svg_txt
+                and not re.search(r'<rect[^>]+width="100%"[^>]+height="100%"[^>]+fill="#0', svg_txt)
+            )
+            report.add(
+                "3.1-logo-svg-hygiene",
+                "Visual & README",
+                svg_hygiene,
+                f"{svg_candidate.relative_to(root)} has viewBox, <title>, <desc>, and transparent background",
+            )
         has_badges = ("actions/workflows/" in readme or "img.shields.io/badge" in readme) and "License" in readme
         report.add("3.1-readme-badges", "Visual & README", has_badges, "README includes CI/license badges")
         has_install = "## " in readme and ("Installation" in readme or "Quick" in readme)

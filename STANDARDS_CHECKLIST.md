@@ -63,7 +63,7 @@ Every V library repository MUST contain at root:
 ## 3. README Visual, Structural & Truthfulness Bar
 
 - [ ] **3.1 Centered Hero Block (`<div align="center">`):**
-  - Product SVG logo (`assets/<repo>-logo.svg`, fallback `static/<repo>-logo.svg` in legacy `vsl`/`vtl`) with explicit `width`, `height`, and descriptive `alt` text — transparent background, legible on both GitHub Light and Dark themes (never dark-box AI slop).
+  - Product SVG logo (`assets/<repo>-logo.svg` + `assets/<repo>-logo.png`, fallback `static/<repo>-logo.svg` in legacy `vsl`/`vtl`) with explicit `width="188" height="188"` and descriptive `alt` text — transparent `viewBox="0 0 512 512"` SVG with `<title>`/`<desc>`, zero opaque background `<rect>`, legible on both GitHub Light and Dark themes (never dark-box AI slop).
   - `<h1>` title.
   - Navigation links bar (`Vlang Science | vlang.io | Portal | Architecture | Roadmap | Examples | Benchmarks | Security | Contributing`).
   - Reference-style Markdown badges (`CI`, `V Lint`, `Danger PR Policy`, `Docs Portal`, `Project #N`, `License: MIT`, plus truthful domain badges). Never include broken URLs or false claims.
