@@ -85,7 +85,7 @@ jobs:
       # - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       #   with:
       #     repository: vlang-science/vsl
-      #     ref: v0.2.0-beta.6
+      #     ref: v0.2.0-beta.7
       #     persist-credentials: false
       #     path: vsl
 
