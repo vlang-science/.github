@@ -5,7 +5,7 @@ Organization-wide profile, transparent vector brand assets, community health sta
 ## Contents
 
 - [`profile/README.md`](profile/README.md) — Organization profile displayed on <https://github.com/vlang-science>
-- [`assets/`](assets/) — Transparent vector brand suite built from official `v-logo` & `veasel` (`vlang-science-logo`, `vsl-logo`, `vtl-logo`, `vql-logo`, `vpqc-logo`, `schrodingers-veasel` in SVG + PNG)
+- [`assets/`](assets/) — Transparent vector brand suite built from official `v-logo` & `veasel` (`vlang-science-logo`, `vsl-logo`, `vtl-logo`, `vql-logo`, `vpqc-logo`, `langchainv-logo`, `vdl-logo`, `vsciml-logo`, `studio-logo`, `science-mcp-logo`, `vsim-logo`, and `schrodingers-veasel` in SVG + PNG)
 - [`ASSETS.md`](ASSETS.md) — Logo specification and organization avatar setup instructions
 - [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) — Contributor Covenant v2.1
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — Organization-wide contribution, DangerJS issue-linkage, module boundaries, formatting, and testing standards
@@ -21,11 +21,15 @@ Organization-wide profile, transparent vector brand assets, community health sta
 
 ## Organization Repositories & Projects
 
-- [**vlang-science/vsl**](https://github.com/vlang-science/vsl) — V Scientific Library
-- [**vlang-science/vtl**](https://github.com/vlang-science/vtl) — V Tensor Library
+- [**vlang-science/vsl**](https://github.com/vlang-science/vsl) — V Scientific Library (`v0.2.0-beta.7`)
+- [**vlang-science/vtl**](https://github.com/vlang-science/vtl) — V Tensor Library (`v0.2.0-beta.7`)
 - [**vlang-science/vql**](https://github.com/vlang-science/vql) — V Quantum Library (`v0.3.0`)
-- [**vlang-science/vpqc**](https://github.com/vlang-science/vpqc) — V Post-Quantum Cryptography (`v0.3.0`)
-- [**vlang-science/langchainv**](https://github.com/vlang-science/langchainv) — Pure-V AI Engineering Framework
+- [**vlang-science/vpqc**](https://github.com/vlang-science/vpqc) — V Post-Quantum Cryptography (`v0.4.0`)
+- [**vlang-science/langchainv**](https://github.com/vlang-science/langchainv) — Pure-V AI Engineering Framework (`v0.2.0`)
+- [**vlang-science/vdl**](https://github.com/vlang-science/vdl) — V Data Library: Columnar DataFrames, Arrow IPC & Parquet (`v0.1.0`)
+- [**vlang-science/vsciml**](https://github.com/vlang-science/vsciml) — V Scientific Machine Learning: PINNs, Neural ODEs & Operators (`v0.1.0`)
+- [**vlang-science/studio**](https://github.com/vlang-science/studio) — Vlang Science Studio: Sandboxed Reactive Notebooks (`v0.1.0`)
+- [**vlang-science/science-mcp**](https://github.com/vlang-science/science-mcp) — Science MCP: Bounded Agent Tools & Official Skills (`v0.1.0`)
+- [**vlang-science/vsim**](https://github.com/vlang-science/vsim) — VSim: Rigid-Body Physics, Robotics Control & RL (`v0.1.0`)
 - [**vlang-science/vlang-science.github.io**](https://github.com/vlang-science/vlang-science.github.io) — Unified Documentation Portal
-- Planned Wave 2/3 Initiatives: `vdl`, `vsciml`, `studio`, `science-mcp`, `vsim`
 - Projects: [**#1 Vlang ML Roadmap**](https://github.com/orgs/vlang-science/projects/1) · [**#2 VSL**](https://github.com/orgs/vlang-science/projects/2) · [**#3 VTL**](https://github.com/orgs/vlang-science/projects/3) · [**#4 VQL**](https://github.com/orgs/vlang-science/projects/4) · [**#5 VPQC**](https://github.com/orgs/vlang-science/projects/5) · [**#6 LangChainV**](https://github.com/orgs/vlang-science/projects/6) · [**#7 VDL & VSciML**](https://github.com/orgs/vlang-science/projects/7) · [**#8 Studio, Science MCP & VSim**](https://github.com/orgs/vlang-science/projects/8)

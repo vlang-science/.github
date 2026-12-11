@@ -32,7 +32,7 @@
   - `version` matching latest SemVer release/milestone (`'X.Y.Z'`).
   - `license: 'MIT'`.
   - `repo_url: 'https://github.com/vlang-science/<repo>'`.
-  - Acyclic `dependencies: [...]` using exact `@v<tag>` pins (e.g. `['vsl@v0.2.0-beta.6', 'vtl@v0.2.0-beta.6']`).
+  - Acyclic `dependencies: [...]` using exact `@v<tag>` pins (e.g. `['vsl@v0.2.0-beta.7', 'vtl@v0.2.0-beta.7']`).
 - [ ] **1.2 Hyphenated repo symlink rule (`science-mcp`):** Repo `vlang-science/science-mcp` uses `name: 'science_mcp'` in `v.mod` and documents `ln -sfn ~/.vmodules/science-mcp ~/.vmodules/science_mcp`.
 - [ ] **1.3 `LICENSE` file:** MIT License at repo root, preserving required third-party attributions (`GSL` notice in `vsl`, `vnum` in `vtl`, `NIST`/`Go`/`OpenSSL` notices in `vpqc`, etc.) without transferring external ownership.
 
