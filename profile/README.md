@@ -9,7 +9,7 @@
   </p>
   <h1>Vlang Science</h1>
   <p>
-    <strong>Native scientific computing, tensors &amp; autograd, AI engineering, columnar data, SciML, quantum simulation &amp; QEC, isolated post-quantum cryptography, sandboxed notebooks, MCP tools, and robotics simulation in V.</strong>
+    <strong>Native scientific computing, tensors &amp; autograd, native LLM &amp; multimodal GGUF inference, AI engineering, columnar data, SciML, quantum simulation &amp; QEC, isolated post-quantum cryptography, sandboxed notebooks, MCP tools, and robotics simulation in V.</strong>
   </p>
   <p>
     <a href="https://github.com/vlang-science/vsl/actions/workflows/ci.yml">
@@ -43,6 +43,9 @@
     <a href="https://github.com/vlang-science/vsim/actions/workflows/ci.yml">
       <img src="https://github.com/vlang-science/vsim/actions/workflows/ci.yml/badge.svg?branch=main" alt="VSim CI">
     </a>
+    <a href="https://github.com/vlang-science/llama.v/actions/workflows/ci.yml">
+      <img src="https://github.com/vlang-science/llama.v/actions/workflows/ci.yml/badge.svg?branch=main" alt="llama.v CI">
+    </a>
   </p>
   <p>
     <a href="https://github.com/orgs/vlang-science/projects/1">
@@ -63,6 +66,9 @@
     <a href="https://github.com/orgs/vlang-science/projects/8">
       <img src="https://img.shields.io/badge/Project%20%238-Studio%20%C2%B7%20MCP%20%C2%B7%20VSim%20v0.1.0-F59E0B?style=flat&logo=github" alt="Studio, Science MCP & VSim Project #8">
     </a>
+    <a href="https://github.com/orgs/vlang-science/projects/9">
+      <img src="https://img.shields.io/badge/Project%20%239-llama.v%20%26%20Native%20AI%20Inference-F97316?style=flat&logo=github" alt="llama.v & Native AI Inference Project #9">
+    </a>
     <img src="https://img.shields.io/badge/Language-V%200.5.3%2B-3B82F6?style=flat" alt="V 0.5.3+">
     <img src="https://img.shields.io/badge/License-MIT-A78BFA?style=flat" alt="MIT License">
   </p>
@@ -78,6 +84,7 @@
     <a href="https://github.com/vlang-science/studio"><strong>Studio</strong></a> ·
     <a href="https://github.com/vlang-science/science-mcp"><strong>Science MCP</strong></a> ·
     <a href="https://github.com/vlang-science/vsim"><strong>VSim</strong></a> ·
+    <a href="https://github.com/vlang-science/llama.v"><strong>llama.v</strong></a> ·
     <a href="https://vlang-science.github.io/architecture/">Architecture</a> ·
     <a href="https://vlang.io">vlang.io</a>
   </p>
@@ -85,9 +92,9 @@
 
 ---
 
-## Ecosystem Repositories (10 Live Libraries)
+## Ecosystem Repositories (11 Live Projects)
 
-**Vlang Science** (`vlang-science`) builds fast, portable, zero-mandatory-dependency-by-default scientific computing, tensor ML, AI engineering, columnar analytics, SciML, quantum simulation, isolated post-quantum cryptography, sandboxed notebooks, bounded MCP tools, and physics/robotics simulation libraries for the [V programming language](https://vlang.io) (`0.5.3+`) — with CPUID-dispatched AVX2+FMA CPU kernels, explicit opt-in CBLAS/LAPACKE/GPU backends (where CUDA, Vulkan, and OpenCL remain `experimental` / `hardware-unverified` locally until dedicated GPU CI), and strict minimal-TCB isolation for cryptography.
+**Vlang Science** (`vlang-science`) builds fast, portable, zero-mandatory-dependency-by-default scientific computing, tensor ML, native LLM &amp; multimodal inference, AI engineering, columnar analytics, SciML, quantum simulation, isolated post-quantum cryptography, sandboxed notebooks, bounded MCP tools, and physics/robotics simulation libraries and engines for the [V programming language](https://vlang.io) (`0.5.3+`) — with CPUID-dispatched AVX2+FMA CPU kernels, explicit opt-in CBLAS/LAPACKE/GPU backends (where CUDA, Vulkan, and OpenCL remain `experimental` / `hardware-unverified` locally until dedicated GPU CI), and strict minimal-TCB isolation for cryptography.
 
 <table>
   <tr>
@@ -176,7 +183,7 @@
       <h3><a href="https://github.com/vlang-science/langchainv">vlang-science/langchainv</a></h3>
       <p><strong>LangChainV</strong> — Pure-V AI Engineering &amp; Agent Framework (<code>v0.2.0</code>)</p>
       <p align="left">
-        Composable Pure-V LLM providers, structured JSON Schema outputs, bounded tool calling, streaming, stateful/durable agent graphs, hybrid RAG retrieval, MCP/A2A/OpenTelemetry interop, deterministic evals, prompt-injection defense (<code>security/prompt_guard.v</code>), and an optional adapter for <a href="https://github.com/james-yusuke/llama.v"><code>llama.v</code></a>.
+        Composable Pure-V LLM providers, structured JSON Schema outputs, bounded tool calling, streaming, stateful/durable agent graphs, hybrid RAG retrieval, MCP/A2A/OpenTelemetry interop, deterministic evals, prompt-injection defense (<code>security/prompt_guard.v</code>), and an optional adapter for <a href="https://github.com/vlang-science/llama.v"><code>llama.v</code></a>.
       </p>
       <p>
         <a href="https://vlang-science.github.io/langchainv/">Docs</a> ·
@@ -274,29 +281,53 @@
       </p>
     </td>
   </tr>
+  <tr>
+    <td align="center" colspan="2" valign="top">
+      <p>
+        <a href="https://github.com/vlang-science/llama.v">
+          <img src="../assets/llama-v-logo.png" width="104" height="104" alt="llama.v logo">
+        </a>
+      </p>
+      <h3><a href="https://github.com/vlang-science/llama.v">vlang-science/llama.v</a></h3>
+      <p>
+        <strong>llama.v</strong> — Native LLM &amp; Multimodal GGUF Inference Engine in V<br>
+        <sub>Created &amp; maintained by <a href="https://github.com/james-yusuke">@james-yusuke</a></sub>
+      </p>
+      <p align="left">
+        Native V GGUF v2/v3 inference across Llama, Qwen2/3/3.5/3-VL/3-ASR, Gemma 1–4 (incl. Gemma 4 E2B multimodal &amp; 26B-A4B MoE), EmbeddingGemma 2, Phi-3 128K, BitNet b1.58, and LFM2; 36 GGUF layouts; GBNF/JSON Schema grammars, 6 speculative decoding modes, LoRA/aLoRA, and Control Vectors; CPU (<code>vtl</code>/<code>vsl.blas</code>), Vulkan (<code>vtl</code>/<code>vsl.vulkan</code>), CUDA, Metal &amp; OpenCL.
+      </p>
+      <p>
+        <a href="https://vlang-science.github.io/llama.v/">Docs</a> ·
+        <a href="https://github.com/vlang-science/llama.v/blob/main/README.md">README</a> ·
+        <a href="https://github.com/vlang-science/llama.v/blob/main/docs/engine-parity.md">Engine Parity</a> ·
+        <a href="https://github.com/orgs/vlang-science/projects/9">Project #9</a>
+      </p>
+    </td>
+  </tr>
 </table>
 
-> **Unified Documentation Portal:** [`vlang-science/vlang-science.github.io`](https://github.com/vlang-science/vlang-science.github.io) ([vlang-science.github.io](https://vlang-science.github.io/)) publishes guides for all 10 products, ecosystem architecture, benchmark/security dashboards, Light/Dark/System themes, and generated `v doc` API references.
+> **Unified Documentation Portal:** [`vlang-science/vlang-science.github.io`](https://github.com/vlang-science/vlang-science.github.io) ([vlang-science.github.io](https://vlang-science.github.io/)) publishes guides for all 11 projects, ecosystem architecture, benchmark/security dashboards, Light/Dark/System themes, and generated `v doc` API references.
 
 ### Ecosystem Dependency DAG
 
 ```text
                     V 0.5.3 Stdlib (crypto.*, x.crypto.*, mcp, x.dataframe, x.json2, net.http, sync.*, compress.*)
-                      │               │                    │                   │
-       ┌──────────────┤               │                    │                   └───────────────────────┐
-       ▼              ▼               ▼                    ▼                                           ▼
-  vlang-science/vsl  vql (v0.3.0)  langchainv (v0.2.0)  vpqc (v0.4.0, ISOLATED)                   llama.v (external)
-  (v0.2.0-beta.7)    (deps: [])    (deps: [] core)      (deps: [], ZERO vsl/vtl/vql/lcv;          (deps: ['vtl'])
+                      │               │                    │
+       ┌──────────────┤               │                    │
+       ▼              ▼               ▼                    ▼
+  vlang-science/vsl  vql (v0.3.0)  langchainv (v0.2.0)  vpqc (v0.4.0, ISOLATED)
+  (v0.2.0-beta.7)    (deps: [])    (deps: [] core)      (deps: [], ZERO vsl/vtl/vql/lcv;
        │                                                 libcrypto_count=0 in default ldd)
        ├──────────────────┐
        ▼                  ▼
   vlang-science/vtl  vlang-science/vdl (v0.1.0)
   (v0.2.0-beta.7)    (deps: ['vsl'])
        │                  │
-       ├─────────┬────────┴──────────────┐
-       ▼         ▼                       ▼
-  vsciml       vsim                 studio (v0.1.0)
-  (v0.1.0)     (v0.1.0)             (sandboxed core; NO vpqc runtime secrets)
+       ├─────────┬────────┴──────────────┬─────────────────────────────┐
+       ▼         ▼                       ▼                             ▼
+  vsciml       vsim                 studio (v0.1.0)             vlang-science/llama.v
+  (v0.1.0)     (v0.1.0)             (sandboxed core;            (deps: ['vtl'], vsl.blas/vsl.vulkan;
+                                     NO vpqc runtime secrets)    created & maintained by @james-yusuke)
                                          ▲
                                          │
                                     science_mcp (v0.1.0, vlib/mcp; bounded typed tools only)
@@ -306,7 +337,8 @@
 
 ## Built with Vlang Science
 
-- **[`james-yusuke/llama.v`](https://github.com/james-yusuke/llama.v)** (MIT, independent external project) — Pure-V LLM inference CLI for GGUF v3 models (Llama, Qwen2, Qwen3, Qwen3-MoE, Qwen3.5 Gated DeltaNet) supporting `F32`/`F16`/`Q4_0`/`Q4_1`/`Q8_0`/`Q4_K`/`Q5_K`/`Q6_K` weights on CPU (`vtl`, `vtl.la`) and Vulkan GPUs (`vtl.VulkanTensor`, `vtl.gemm_vulkan`, `vsl.vulkan`).
+- **[`vlang-science/llama.v`](https://github.com/vlang-science/llama.v)** *(graduated into Vlang Science from `james-yusuke/llama.v`; still created &amp; led by [`@james-yusuke`](https://github.com/james-yusuke))* — Now officially onboarded as Vlang Science's 11th live project while retaining its creator's full technical leadership and attribution.
+- Building an open-source library, engine, or scientific application in V on top of `vsl`, `vtl`, `vql`, `vpqc`, `vdl`, or `langchainv`? [Open an issue or PR in `vlang-science/.github`](https://github.com/vlang-science/.github/issues) to be featured here or explore onboarding!
 
 ---
 
@@ -322,6 +354,7 @@
 | [**#6 LangChainV & AI Engineering**](https://github.com/orgs/vlang-science/projects/6) | Pure-V AI engineering | LangChainV `v0.2.0+`, structured outputs, durable agents, hybrid RAG, MCP/A2A/OTel, evals, prompt-guard, `llama.v` adapter |
 | [**#7 VDL & VSciML Scientific AI**](https://github.com/orgs/vlang-science/projects/7) | DataFrames & SciML | Columnar DataFrames, Arrow IPC, Parquet subset, PINNs, Neural ODEs, FNO-1D, DeepONet, SINDy & UQ |
 | [**#8 Studio, Science MCP & VSim**](https://github.com/orgs/vlang-science/projects/8) | Tooling, MCP & Physical AI | Sandboxed notebooks & WCAG 2.2 AA viz (`studio`), bounded MCP server (`science-mcp`), simulation-first robotics/RL (`vsim`) |
+| [**#9 llama.v & Native AI Inference**](https://github.com/orgs/vlang-science/projects/9) | Native LLM & multimodal inference | GGUF v2/v3 model parity, 36 tensor layouts, GBNF/JSON grammars, speculative decoding, LoRA/Control Vectors & CPU/Vulkan/CUDA/Metal/OpenCL backends in `llama.v` |
 
 ---
 
@@ -342,7 +375,7 @@
 3. **Quality Gates:** Format with `v fmt`, document every public symbol (`missing_public_docs=0`), and back performance claims with reproducible `-prod` benchmarks and honest hardware disclosures.
 
 Read our organization-wide standards:
-- [Contributing Guide](../CONTRIBUTING.md) · [Responsible AI & Safety](../RESPONSIBLE_AI.md) · [Release Policy](../RELEASE_POLICY.md) · [Security Policy](../SECURITY.md) · [Brand Assets](../ASSETS.md) · [Code of Conduct](../CODE_OF_CONDUCT.md) · [Support Guide](../SUPPORT.md)
+- [Teams & Governance](../TEAMS.md) · [Contributing Guide](../CONTRIBUTING.md) · [Responsible AI & Safety](../RESPONSIBLE_AI.md) · [Release Policy](../RELEASE_POLICY.md) · [Security Policy](../SECURITY.md) · [Brand Assets](../ASSETS.md) · [Code of Conduct](../CODE_OF_CONDUCT.md) · [Support Guide](../SUPPORT.md)
 
 ---
 
