@@ -13,6 +13,9 @@ Organization-wide profile, transparent vector brand assets, community health sta
 - [`RELEASE_POLICY.md`](RELEASE_POLICY.md) — SemVer, paired vs. independent release cadences, VPM naming/symlink rules, and pre-release gates
 - [`SECURITY.md`](SECURITY.md) — Private vulnerability reporting policy & `vpqc` expert-review / CVE rules
 - [`SUPPORT.md`](SUPPORT.md) — Support channels, discussions, and issue routing
+- [`STANDARDS_CHECKLIST.md`](STANDARDS_CHECKLIST.md) — Canonical engineering, CI, documentation, and visual quality bar extracted from `vsl` and `vtl`
+- [`tools/check_repo_standards.py`](tools/check_repo_standards.py) — Automated standards compliance checker across Vlang Science repositories
+- [`templates/`](templates/) — Reusable governance, CI, `CITATION.cff`, `Makefile`, linter, and DangerJS templates
 - [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/) & [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) — Default issue and pull request templates
 - [`.github/FUNDING.yml`](.github/FUNDING.yml) — Default sponsorship configuration
 

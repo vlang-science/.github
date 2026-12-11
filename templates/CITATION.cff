@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "<REPO_TITLE> — Vlang Science"
+message: "If you use this software in research or engineering work, please cite it using the metadata from this file."
+type: software
+authors:
+  - name: "Ulises Jeremias Cornejo Fandos"
+    alias: "ulises-jeremias"
+    orcid: "https://orcid.org/0000-0000-0000-0000"
+  - name: "Vlang Science Contributors"
+repository-code: "https://github.com/vlang-science/<REPO_NAME>"
+url: "https://vlang-science.github.io/<REPO_NAME>/"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-11"
+keywords:
+  - vlang
+  - scientific-computing
+  - vlang-science

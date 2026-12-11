@@ -1,0 +1,19 @@
+# Compiled binaries and V temporary artifacts
+test
+test.exe
+*.bin
+*.exe
+*.tmp.c
+fns.txt
+/vls.log
+*.bak
+*~
+
+# Preserve runner scripts
+!/bin/test
+
+# Linter & tool outputs
+megalinter-reports/
+__pycache__/
+*.py[cod]
+node_modules/
