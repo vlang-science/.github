@@ -9,7 +9,7 @@
   </p>
   <h1>Vlang Science</h1>
   <p>
-    <strong>Scientific computing, N-D tensors &amp; autograd, quantum simulation &amp; QEC, and post-quantum cryptography in pure V.</strong>
+    <strong>Scientific computing, N-D tensors &amp; autograd, AI engineering, quantum simulation &amp; QEC, and isolated post-quantum cryptography in V.</strong>
   </p>
   <p>
     <a href="https://github.com/vlang-science/vsl/actions/workflows/ci.yml">
@@ -24,19 +24,30 @@
     <a href="https://github.com/vlang-science/vpqc/actions/workflows/ci.yml">
       <img src="https://github.com/vlang-science/vpqc/actions/workflows/ci.yml/badge.svg?branch=main" alt="VPQC CI">
     </a>
+    <a href="https://github.com/vlang-science/langchainv/actions/workflows/ci.yml">
+      <img src="https://github.com/vlang-science/langchainv/actions/workflows/ci.yml/badge.svg?branch=main" alt="LangChainV CI">
+    </a>
   </p>
   <p>
     <a href="https://github.com/orgs/vlang-science/projects/1">
-      <img src="https://img.shields.io/badge/Roadmap-Vlang%20ML-38BDF8?style=flat&logo=github" alt="Vlang ML Roadmap">
+      <img src="https://img.shields.io/badge/Project%20%231-Vlang%20ML-38BDF8?style=flat&logo=github" alt="Vlang ML Roadmap">
     </a>
     <a href="https://github.com/orgs/vlang-science/projects/4">
-      <img src="https://img.shields.io/badge/Project%20%234-VQL%20Quantum-2DD4BF?style=flat&logo=github" alt="VQL Project #4">
+      <img src="https://img.shields.io/badge/Project%20%234-VQL%20v0.3.0-2DD4BF?style=flat&logo=github" alt="VQL Project #4">
     </a>
     <a href="https://github.com/orgs/vlang-science/projects/5">
-      <img src="https://img.shields.io/badge/Project%20%235-VPQC%20Security-34D399?style=flat&logo=github" alt="VPQC Project #5">
+      <img src="https://img.shields.io/badge/Project%20%235-VPQC%20v0.3.0-34D399?style=flat&logo=github" alt="VPQC Project #5">
     </a>
-    <img src="https://img.shields.io/badge/Language-V-3B82F6?style=flat" alt="Pure V">
-    <img src="https://img.shields.io/badge/Backends-CPU%20%7C%20AVX2%20%7C%20CUDA%20%7C%20Vulkan%20%7C%20OpenCL-4ADE80?style=flat" alt="Backends">
+    <a href="https://github.com/orgs/vlang-science/projects/6">
+      <img src="https://img.shields.io/badge/Project%20%236-LangChainV-60A5FA?style=flat&logo=github" alt="LangChainV Project #6">
+    </a>
+    <a href="https://github.com/orgs/vlang-science/projects/7">
+      <img src="https://img.shields.io/badge/Project%20%237-VDL%20%26%20VSciML-A78BFA?style=flat&logo=github" alt="VDL & VSciML Project #7">
+    </a>
+    <a href="https://github.com/orgs/vlang-science/projects/8">
+      <img src="https://img.shields.io/badge/Project%20%238-Studio%20%C2%B7%20MCP%20%C2%B7%20VSim-F59E0B?style=flat&logo=github" alt="Studio, Science MCP & VSim Project #8">
+    </a>
+    <img src="https://img.shields.io/badge/Language-V%200.5.3%2B-3B82F6?style=flat" alt="V 0.5.3+">
     <img src="https://img.shields.io/badge/License-MIT-A78BFA?style=flat" alt="MIT License">
   </p>
   <p>
@@ -45,19 +56,17 @@
     <a href="https://github.com/vlang-science/vtl"><strong>VTL</strong></a> ·
     <a href="https://github.com/vlang-science/vql"><strong>VQL</strong></a> ·
     <a href="https://github.com/vlang-science/vpqc"><strong>VPQC</strong></a> ·
-    <a href="https://vlang-science.github.io/vsl/">VSL Docs</a> ·
-    <a href="https://vlang-science.github.io/vtl/">VTL Docs</a> ·
-    <a href="https://vlang-science.github.io/vql/">VQL Docs</a> ·
-    <a href="https://vlang-science.github.io/vpqc/">VPQC Docs</a> ·
+    <a href="https://github.com/vlang-science/langchainv"><strong>LangChainV</strong></a> ·
+    <a href="https://vlang-science.github.io/architecture/">Architecture</a> ·
     <a href="https://vlang.io">vlang.io</a>
   </p>
 </div>
 
 ---
 
-## Core Ecosystem
+## Core Ecosystem (Active Repositories)
 
-**Vlang Science** (`vlang-science`) builds fast, portable, zero-dependency-by-default scientific computing, tensor ML, quantum simulation, and post-quantum cryptography libraries for the [V programming language](https://vlang.io) — with opt-in native BLAS/LAPACK, AVX2/FMA, CUDA, Vulkan, and OpenCL acceleration, and strict isolation for cryptographic code.
+**Vlang Science** (`vlang-science`) builds fast, portable, zero-mandatory-dependency-by-default scientific computing, tensor ML, AI engineering, quantum simulation, and isolated post-quantum cryptography libraries for the [V programming language](https://vlang.io) (`0.5.3+`) — with CPUID-dispatched AVX2+FMA CPU kernels, opt-in CBLAS/LAPACKE/GPU backends (where CUDA, Vulkan, and OpenCL remain `experimental` / `hardware-unverified` on local dev hardware until dedicated GPU CI), and strict minimal-TCB isolation for cryptography.
 
 <table>
   <tr>
@@ -68,9 +77,9 @@
         </a>
       </p>
       <h3><a href="https://github.com/vlang-science/vsl">vlang-science/vsl</a></h3>
-      <p><strong>V Scientific Library</strong> — Numerical &amp; Accelerator Foundation</p>
+      <p><strong>V Scientific Library</strong> — Numerical &amp; Accelerator Foundation (<code>v0.2.0-beta.6</code>)</p>
       <p align="left">
-        Linear algebra (<code>blas/</code>, <code>lapack/</code>, <code>la/</code>), runtime-dispatched AVX2+FMA kernels, FFT, signal &amp; N-D image processing, statistics, distributions, special functions, root finding, numerical integration, ODEs, classical ML, plotting (<code>plot/</code>), and optional CUDA / Vulkan / OpenCL (<code>vcl/</code>) backends.
+        Pure-V BLIS AVX2+FMA <code>dgemm</code>, blocked <code>dgesv</code>, sparse COO/CSR/CSC solvers, Dormand-Prince <code>RK45</code>, <code>L-BFGS</code>, PocketFFT, signal &amp; N-D image processing, special functions, distributions, classical ML (including DBSCAN/GMM &amp; multiclass calibration), plotting, and opt-in CBLAS / LAPACKE / CUDA / Vulkan / OpenCL backends.
       </p>
       <p>
         <a href="https://vlang-science.github.io/vsl/">Docs</a> ·
@@ -86,9 +95,9 @@
         </a>
       </p>
       <h3><a href="https://github.com/vlang-science/vtl">vlang-science/vtl</a></h3>
-      <p><strong>V Tensor Library</strong> — N-D Tensors, Autograd &amp; Deep Learning</p>
+      <p><strong>V Tensor Library</strong> — N-D Tensors, Autograd &amp; Deep Learning (<code>v0.2.0-beta.6</code>)</p>
       <p align="left">
-        NumPy-style N-dimensional <code>Tensor[T]</code>, reverse-mode &amp; functional <code>autograd</code>, PyTorch-inspired <code>nn</code> layers/models/losses/optimizers, INT8 quantization, AMP gradient scaling, sparse COO/CSR tensors, <code>.npy</code>/<code>.npz</code> I/O, datasets, and VSL-backed CPU/CUDA/Vulkan execution.
+        Zero-copy strided <code>Tensor[T]</code>, reverse-mode &amp; functional <code>autograd</code> with native <code>f32</code> AVX2 SGEMM, <code>im2col</code>+BLAS <code>Conv2D</code>, RoPE, SwiGLU, Tiled Causal SDPA + <code>KVCache</code>, Stacked/Bidirectional GRU &amp; LSTM, INT8 quantization, AMP, <code>Safetensors</code> &amp; <code>.npy</code>/<code>.npz</code> I/O, and VSL-backed execution.
       </p>
       <p>
         <a href="https://vlang-science.github.io/vtl/">Docs</a> ·
@@ -106,9 +115,9 @@
         </a>
       </p>
       <h3><a href="https://github.com/vlang-science/vql">vlang-science/vql</a></h3>
-      <p><strong>V Quantum Library</strong> — Pure-V Quantum Simulation &amp; QEC (<code>v0.2.0</code>)</p>
+      <p><strong>V Quantum Library</strong> — Pure-V Quantum Simulation &amp; QEC (<code>v0.3.0</code>)</p>
       <p align="left">
-        Zero-dependency Pure-V quantum circuits (<code>core/</code>, OpenQASM 2.0/3.0, Euler/KAK synthesis), OOM-guarded <code>StateVector</code>, <code>DensityMatrix</code>, Clifford <code>StabilizerTableau</code>, trajectories &amp; bounded MPS simulators (<code>sim/</code>), QIS metrics &amp; tomography (<code>qis/</code>), reference algorithms (<code>algo/</code>), and stabilizer/CSS/surface QEC codes &amp; decoders (<code>qec/</code>).
+        Zero-dependency Pure-V circuits (<code>core/</code>, OpenQASM 2.0/3.0, Euler/KAK synthesis, DAG transpiler), OOM-guarded zero-alloc <code>StateVector</code>, <code>DensityMatrix</code>, bit-packed <code>StabilizerTableau</code>, Lindblad RK4, adjoint differentiation, trajectories &amp; bounded MPS (<code>sim/</code>), QIS metrics (<code>qis/</code>), algorithms (<code>algo/</code>), and 64-shot Pauli-frame QEC + Union-Find decoder (<code>qec/</code>).
       </p>
       <p>
         <a href="https://vlang-science.github.io/vql/">Docs</a> ·
@@ -124,9 +133,9 @@
         </a>
       </p>
       <h3><a href="https://github.com/vlang-science/vpqc">vlang-science/vpqc</a></h3>
-      <p><strong>V Post-Quantum Cryptography</strong> — Isolated NIST PQC Suite (<code>v0.2.0</code>)</p>
+      <p><strong>V Post-Quantum Cryptography</strong> — Isolated NIST PQC Suite (<code>v0.3.0</code>)</p>
       <p align="left">
-        Strictly isolated (<code>dependencies: []</code>) Pure-V FIPS 203 ML-KEM (<code>512</code>/<code>768</code>/<code>1024</code>), FIPS 204 ML-DSA wrapper, Pure-V FIPS 205 SLH-DSA-SHAKE-128f/128s + optional OpenSSL 3.5+ FFI, <code>X25519MLKEM768</code> &amp; <code>Ed25519+ML-DSA-65</code> hybrids, KEM-DEM authenticated envelopes, PEM/OID codecs, zeroize/subtle hygiene, and NIST IR 8547 / SP 800-227 migration auditing.
+        Strictly isolated (<code>dependencies: []</code>, <code>libcrypto_count=0</code>) Pure-V FIPS 203 ML-KEM, FIPS 204 ML-DSA wrapper, all 12/12 Pure-V FIPS 205 SLH-DSA sets (+ optional OpenSSL 3.5+ FFI), zeroize/<code>dudect</code> hygiene, and NIST IR 8547 / X.509 migration auditing. <em>Note: draft/custom PQ-HPKE, hybrid, and envelope modules are gated as <code>draft/unaudited</code> pending external expert review prior to <code>v1.0.0</code>.</em>
       </p>
       <p>
         <a href="https://vlang-science.github.io/vpqc/">Docs</a> ·
@@ -138,137 +147,91 @@
   </tr>
 </table>
 
-> **Unified Documentation Portal:** [`vlang-science/vlang-science.github.io`](https://github.com/vlang-science/vlang-science.github.io) ([vlang-science.github.io](https://vlang-science.github.io/)) publishes guides, ecosystem architecture, and generated `v doc` API references across VSL, VTL, VQL, and VPQC.
+### AI Engineering (`vlang-science/langchainv`)
 
-### Ecosystem Dependency DAG (`ADR-001`)
+- **[`vlang-science/langchainv`](https://github.com/vlang-science/langchainv)** (`v0.1.0`, migrating toward `v0.2.0`) — Pure-V composable LLM & AI engineering framework built with V `0.5.3` (`sync.TaskGroup`, `vlib/mcp`, `x.json2`), expanding with structured JSON Schema outputs, bounded tool calling, streaming, stateful/durable agents, hybrid RAG retrieval, MCP/A2A/OTel interop, deterministic evals, prompt-injection & path-traversal defenses, and an optional adapter for [`james-yusuke/llama.v`](https://github.com/james-yusuke/llama.v).
+
+---
+
+## Expanding Ecosystem — Planned / In-Progress Strategic Initiatives (#5–#9)
+
+Tracked publicly on Projects `#7` and `#8` with strict safety defaults (`planned / in-progress` until verified `v0.1.0` releases):
+
+| Initiative | Planned Repo | Scope & Safety Contract |
+|---|---|---|
+| **VDL** | `vlang-science/vdl` | Typed columnar `Series[T]`/`DataFrame` with null bitmasks, Arrow IPC, Parquet subset, lazy query pushdown, vector RAG tables, and explicit `vlib/x/dataframe`/`vsl`/`vtl` interop |
+| **VSciML** | `vlang-science/vsciml` | PINNs, Neural ODEs, FNO-1D, DeepONet, SINDy, and UQ composing `vsl` (`ode`, `la`, `fft`) + `vtl` (`autograd`, `nn`) with zero duplicate engines |
+| **Studio** | `vlang-science/studio` | Sandboxed reactive notebook DAG (`allow_shell=false`, zero unrestricted native exec on public web) + WCAG 2.2 AA scientific, QEC/Bloch, and read-only PQC migration visualizers |
+| **Science MCP** | `vlang-science/science-mcp` | Bounded, typed MCP server (`v.mod` `name: 'science_mcp'`) built on `vlib/mcp` with zero default arbitrary shell/code execution |
+| **VSim** | `vlang-science/vsim` | Rigid-body physics, PID/LQR/MPC control, and Gymnasium-style `Env`/`BatchEnv` RL with mandatory `simulation_only` hardware interlocks by default |
+
+> **Unified Documentation Portal:** [`vlang-science/vlang-science.github.io`](https://github.com/vlang-science/vlang-science.github.io) ([vlang-science.github.io](https://vlang-science.github.io/)) publishes guides, ecosystem architecture, benchmark/security dashboards, and generated `v doc` API references.
+
+### Ecosystem Dependency DAG
 
 ```text
-               V Stdlib (crypto.*, x.crypto.*, math.*, sync.*)
-                 │                       │
-      ┌──────────┴──────────┐            └──────────────────────┐
-      ▼                     ▼                                   ▼
-vlang-science/vsl     vlang-science/vql                  vlang-science/vpqc
-(dependencies: [])    (dependencies: [])                 (dependencies: [])
-      │               [Pure-V core; optional             [STRICT ISOLATION:
-      ▼                isolated vsl adapter]              ZERO vsl/vtl/vql deps]
-vlang-science/vtl
-(dependencies: ['vsl@v<version>'])
+                    V 0.5.3 Stdlib (crypto.*, x.crypto.*, mcp, x.dataframe, x.json2, net.http, sync.*, compress.*)
+                      │               │                    │                   │
+       ┌──────────────┤               │                    │                   └───────────────────────┐
+       ▼              ▼               ▼                    ▼                                           ▼
+  vlang-science/vsl  vql (core)  langchainv           vpqc (ISOLATED)                              llama.v (external)
+  (deps: [])         (deps: [])  (deps: [] core)      (deps: [], ZERO vsl/vtl/vql/lcv;             (deps: ['vtl'])
+       │                                               libcrypto_count=0 in default ldd)
+       ├──────────────────┐
+       ▼                  ▼
+  vlang-science/vtl  vdl [planned]
+  (deps: ['vsl'])    (deps: ['vsl'])
+       │                  │
+       ├─────────┬────────┴──────────────┐
+       ▼         ▼                       ▼
+  vsciml       vsim                 studio [planned]
+  [planned]    [planned]            (sandboxed core; NO vpqc runtime secrets)
+                                         ▲
+                                         │
+                                    science_mcp [planned] (vlib/mcp; bounded typed tools only)
 ```
 
 ---
 
 ## Built with Vlang Science
 
-- **[`james-yusuke/llama.v`](https://github.com/james-yusuke/llama.v)** (MIT) — Pure-V LLM inference CLI for GGUF v3 models (Llama, Qwen2, Qwen3, Qwen3-MoE, and Qwen3.5 Gated DeltaNet) supporting `F32`/`F16`/`Q4_0`/`Q4_1`/`Q8_0`/`Q4_K`/`Q5_K`/`Q6_K` weights on CPU (`vtl`, `vtl.la`) and Vulkan GPUs (`vtl.VulkanTensor`, `vtl.gemm_vulkan`, and `vsl.vulkan` compute pipelines on Linux & macOS MoltenVK).
+- **[`james-yusuke/llama.v`](https://github.com/james-yusuke/llama.v)** (MIT, independent external project) — Pure-V LLM inference CLI for GGUF v3 models (Llama, Qwen2, Qwen3, Qwen3-MoE, Qwen3.5 Gated DeltaNet) supporting `F32`/`F16`/`Q4_0`/`Q4_1`/`Q8_0`/`Q4_K`/`Q5_K`/`Q6_K` weights on CPU (`vtl`, `vtl.la`) and Vulkan GPUs (`vtl.VulkanTensor`, `vtl.gemm_vulkan`, `vsl.vulkan`).
 
 ---
 
 ## Roadmaps & GitHub Projects
 
-Every issue across `vsl`, `vtl`, `vql`, and `vpqc` is organized across our public organization-wide GitHub Projects:
-
 | Project | Focus | Scope |
 |---|---|---|
-| [**#1 Vlang ML Roadmap**](https://github.com/orgs/vlang-science/projects/1) | End-to-end ML & GPU readiness | Autograd, NN layers/optimizers, quantization, CUDA/Vulkan compute, datasets & ML benchmarks across `vsl` + `vtl` |
+| [**#1 Vlang ML Roadmap**](https://github.com/orgs/vlang-science/projects/1) | End-to-end ML & GPU readiness | Autograd, NN layers/optimizers, quantization, CUDA/Vulkan/OpenCL backends, datasets & benchmarks across `vsl` + `vtl` |
 | [**#2 VSL Scientific Computing & Numerics**](https://github.com/orgs/vlang-science/projects/2) | Numerical & accelerator core | BLAS/LAPACK, linear algebra, special functions, solvers, ODEs, stats, plotting & CI/CD in `vsl` |
 | [**#3 VTL Core, NumPy Parity & Tooling**](https://github.com/orgs/vlang-science/projects/3) | Tensor semantics & developer DX | Core tensor ops, NumPy/Array API parity, storage/I/O, docs & developer tooling in `vtl` |
 | [**#4 VQL Quantum Computing & QEC**](https://github.com/orgs/vlang-science/projects/4) | Pure-V quantum simulation & QEC | Circuits, OOM-safe state-vector/density/Clifford/MPS simulators, QIS metrics, algorithms & QEC decoders in `vql` |
-| [**#5 VPQC Post-Quantum Cryptography & Security**](https://github.com/orgs/vlang-science/projects/5) | Isolated NIST PQC & migration | FIPS 203/204/205 primitives, hybrid KEM/signatures, authenticated envelopes, zeroize hygiene & NIST IR 8547 auditing in `vpqc` |
-
----
-
-## Quick Start
-
-### Install via V
-
-```bash
-v install --git https://github.com/vlang-science/vsl
-v install --git https://github.com/vlang-science/vtl
-v install --git https://github.com/vlang-science/vql
-v install --git https://github.com/vlang-science/vpqc
-```
-
-### Scientific Computing with VSL
-
-```v ignore
-import vsl.la
-
-fn main() {
-	mut a := la.Matrix.new[f64](2, 2)
-	a.set(0, 0, 2.0)
-	a.set(0, 1, 1.0)
-	a.set(1, 0, 1.0)
-	a.set(1, 1, 3.0)
-	println(a)
-}
-```
-
-### Tensors & Autograd with VTL
-
-```v ignore
-import vtl
-import vtl.autograd
-
-fn main() {
-	mut ctx := autograd.ctx[f64]()
-	x := ctx.variable(vtl.from_array([1.0, 2.0, 3.0, 4.0], [2, 2])!)
-	y := x.multiply(x)!
-	println(y.value)
-}
-```
-
-### Quantum Simulation with VQL (`v0.2.0`)
-
-```v ignore
-import vql.algo
-import vql.sim
-
-fn main() {
-	circ := algo.bell_pair(0, 1)!
-	sv := sim.simulate_statevector(circ, sim.SimulationConfig{})!
-	println(sv.probabilities()) // [0.5, 0.0, 0.0, 0.5]
-}
-```
-
-### Post-Quantum Key Exchange with VPQC (`v0.2.0`)
-
-```v ignore
-import vpqc.mlkem
-import vpqc.subtle
-
-fn main() {
-	ek, mut dk := mlkem.keygen(.ml_kem_768)!
-	defer { dk.zeroize() }
-	ct, mut ss_alice := mlkem.encaps(&ek)!
-	defer { subtle.zeroize(mut ss_alice) }
-	mut ss_bob := mlkem.decaps(&dk, ct)!
-	defer { subtle.zeroize(mut ss_bob) }
-	assert ss_alice == ss_bob
-}
-```
+| [**#5 VPQC Post-Quantum Cryptography & Security**](https://github.com/orgs/vlang-science/projects/5) | Isolated NIST PQC & standards audit | FIPS 203/204/205 primitives, standards remediation, zeroize/`dudect` hygiene & NIST IR 8547 auditing in `vpqc` |
+| [**#6 LangChainV & AI Engineering**](https://github.com/orgs/vlang-science/projects/6) | Pure-V AI engineering | LangChainV migration (`v0.2.0`), structured outputs, durable agents, hybrid RAG, MCP/A2A/OTel, evals, prompt-guard, `llama.v` adapter |
+| [**#7 VDL & VSciML Scientific AI**](https://github.com/orgs/vlang-science/projects/7) | DataFrames & SciML | Columnar DataFrames, Arrow IPC, Parquet subset, PINNs, Neural ODEs, FNO-1D, DeepONet, SINDy & UQ |
+| [**#8 Studio, Science MCP & VSim**](https://github.com/orgs/vlang-science/projects/8) | Tooling, MCP & Physical AI | Sandboxed notebooks & WCAG 2.2 AA viz (`studio`), bounded MCP server (`science-mcp`), simulation-first robotics/RL (`vsim`) |
 
 ---
 
 ## Community Acknowledgements
 
-**Vlang Science** builds independently under the MIT License and gratefully acknowledges prior open-source work in the V and cryptographic communities (each remaining an independent external project under its own ownership and license):
+**Vlang Science** builds independently under the MIT License and gratefully acknowledges prior open-source work (each remaining an independent external project under its own ownership and license):
 
-- **[`rroblf01/vqubit`](https://github.com/rroblf01/vqubit)** & **[`rroblf01/vcraft`](https://github.com/rroblf01/vcraft)** (MIT) — Pioneered Cirq-compatible Python extensions, Clifford tableau simulation, and KAK decomposition tooling in V+CPython workflows.
-- **[`bstnbuck/V-crypto`](https://github.com/bstnbuck/V-crypto)** (MIT) — Pioneered pure-V classic symmetric ciphers, block modes, and hash primitives.
-- **Upstream V Standard Library Contributors** — Authors and maintainers of `x.crypto.mldsa` (ported from Go's BSD-3 `crypto/internal/fips140/mldsa`), `x.crypto.slhdsa` (MIT), `x.crypto.curve25519` (MIT), and `crypto.*`.
+- **[`rroblf01/vqubit`](https://github.com/rroblf01/vqubit)** & **[`rroblf01/vcraft`](https://github.com/rroblf01/vcraft)** (MIT) — Cirq-compatible Python extensions, Clifford tableau simulation, and KAK decomposition tooling in V+CPython workflows.
+- **[`bstnbuck/V-crypto`](https://github.com/bstnbuck/V-crypto)** (MIT) — Pure-V classic symmetric ciphers, block modes, and hash primitives.
+- **Upstream V Standard Library Contributors** — Authors and maintainers of `x.crypto.mldsa` (ported from Go's BSD-3 `crypto/internal/fips140/mldsa`), `x.crypto.slhdsa`, `x.crypto.curve25519`, `mcp`, and `crypto.*`.
 
 ---
 
-## Contributing & Governance
+## Contributing, Safety & Governance
 
-We welcome contributions from the V, scientific computing, machine learning, quantum, and security communities!
-
-1. **Issue-First Policy (Enforced by DangerJS & Auto-Close):** Open or claim an existing issue before submitting a pull request. Every PR description must explicitly link an issue (`Closes #123`, `Fixes #123`, `Resolves #123`, `Refs #123`, or `Part of #123`); newly opened PRs without a linked issue are automatically closed (exempting bots such as `dependabot[bot]`).
-2. **Architectural Cohesion & Isolation:** Extend canonical existing modules documented in each repository's `AGENTS.md` and `docs/ARCHITECTURE.md`. Never introduce `vsl`, `vtl`, or `vql` dependencies into `vpqc`.
-3. **Quality Gates:** Format with `v fmt`, document every public symbol (`tools/audit_public_docs.py`), add focused `*_test.v` coverage, and back performance claims with reproducible `-prod` benchmarks.
+1. **Issue-First Policy (Enforced by DangerJS):** Open or claim an issue before submitting a PR (`Closes #123`, `Fixes #123`, `Resolves #123`, `Refs #123`, or `Part of #123` outside HTML comments).
+2. **Architectural Cohesion & Safety Gates:** Keep `vpqc` strictly isolated (`dependencies: []`, `libcrypto_count=0`; expert review required before `v1.0.0`), keep `studio` and `science-mcp` free of default arbitrary code/shell execution, and keep `vsim` simulation-only by default.
+3. **Quality Gates:** Format with `v fmt`, document every public symbol (`missing_public_docs=0`), and back performance claims with reproducible `-prod` benchmarks and honest hardware disclosures.
 
 Read our organization-wide standards:
-- [Contributing Guide](../CONTRIBUTING.md) · [Brand Assets](../ASSETS.md) · [Code of Conduct](../CODE_OF_CONDUCT.md) · [Security Policy](../SECURITY.md) · [Support Guide](../SUPPORT.md)
+- [Contributing Guide](../CONTRIBUTING.md) · [Responsible AI & Safety](../RESPONSIBLE_AI.md) · [Release Policy](../RELEASE_POLICY.md) · [Security Policy](../SECURITY.md) · [Brand Assets](../ASSETS.md) · [Code of Conduct](../CODE_OF_CONDUCT.md) · [Support Guide](../SUPPORT.md)
 
 ---
 

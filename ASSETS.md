@@ -48,6 +48,8 @@ All **Vlang Science** emblems and mascot illustrations are hand-crafted transpar
 - **VPQC:** [`assets/vpqc-logo.svg`](assets/vpqc-logo.svg) · [`assets/vpqc-logo.png`](assets/vpqc-logo.png)
 - **Schrödinger's Veasel (VQL Mascot Artwork):** [`assets/schrodingers-veasel.svg`](assets/schrodingers-veasel.svg) · [`assets/schrodingers-veasel.png`](assets/schrodingers-veasel.png) (`640×640` transparent PNG)
 
+> Dedicated emblems for expanding initiatives (**LangChainV**, **VDL**, **VSciML**, **Studio**, **Science MCP**, **VSim**) follow this same transparent SVG palette (`#6998D4`→`#4A79B8` V-blue + domain accents) and are added as each initiative reaches release readiness.
+
 ### Palette (Light & Dark Mode Compatible, Transparent Background)
 
 | Role | Hex |

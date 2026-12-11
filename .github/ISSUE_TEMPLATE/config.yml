@@ -6,6 +6,15 @@ contact_links:
   - name: "💬 VTL Discussions (Q&A)"
     url: https://github.com/vlang-science/vtl/discussions
     about: Ask questions or discuss tensors, autograd, and ML topics in vlang-science/vtl
-  - name: "🗺️ Vlang ML Roadmap"
+  - name: "🗺️ Vlang ML Roadmap (Project #1)"
     url: https://github.com/orgs/vlang-science/projects/1
     about: Track open and planned machine learning work across vlang-science
+  - name: "🤖 LangChainV & AI Engineering (Project #6)"
+    url: https://github.com/orgs/vlang-science/projects/6
+    about: Track LangChainV migration, AI engineering, and native inference adapters
+  - name: "📊 VDL & VSciML Scientific AI (Project #7)"
+    url: https://github.com/orgs/vlang-science/projects/7
+    about: Track DataFrames/Arrow/Parquet (vdl) and Scientific ML (vsciml)
+  - name: "🛠️ Studio, Science MCP & VSim (Project #8)"
+    url: https://github.com/orgs/vlang-science/projects/8
+    about: Track sandboxed notebooks, bounded MCP tools, and simulation-first robotics/RL
