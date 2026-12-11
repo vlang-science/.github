@@ -19,6 +19,10 @@ from typing import Any
 
 
 PINNED_V_SHA = "60dc7622e6bc12996707172281b0e2dc8ee8445a"
+ALLOWED_V_SHAS = (
+    PINNED_V_SHA,
+    "2ff4c3d01a9ea175e91a617c0330681a184a3760",  # V 0.5.3 vlib/mcp skills commit (science-mcp)
+)
 SHA_ACTION_RE = re.compile(r"uses:\s*([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/.+)?)@([0-9a-f]{40})\b")
 ANY_ACTION_RE = re.compile(r"uses:\s*([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/.+)?)@([^\s#]+)")
 VMOD_FIELD_RE = re.compile(r"^\s*(name|description|version|license|repo_url)\s*:\s*'([^']*)'", re.M)
@@ -382,7 +386,15 @@ def check_v_module(report: RepoReport, root: Path, run_local_gates: bool) -> Non
         report.add("8.1-ci-changes-filter", "CI Workflows", "\n  changes:" in ci_src, "ci.yml has changes path-filter job", severity="recommended")
         has_exact_ci_gate = bool(re.search(r"^\s*name:\s*CI Gate\s*$", ci_src, re.M))
         report.add("8.1-ci-gate-job", "CI Workflows", has_exact_ci_gate, "ci.yml exposes exact 'CI Gate' aggregator job")
-        report.add("8.1-ci-v-pin", "CI Workflows", PINNED_V_SHA in ci_src, f"ci.yml pins V commit {PINNED_V_SHA[:7]}")
+        matched_v_sha = next((sha for sha in ALLOWED_V_SHAS if sha in ci_src), None)
+        report.add(
+            "8.1-ci-v-pin",
+            "CI Workflows",
+            matched_v_sha is not None,
+            f"ci.yml pins V commit {matched_v_sha[:7]}"
+            if matched_v_sha
+            else f"ci.yml does not pin an allowed V commit ({', '.join(s[:7] for s in ALLOWED_V_SHAS)})",
+        )
         report.add("8.1-ci-prod", "CI Workflows", "--prod" in ci_src or "-prod" in ci_src, "ci.yml exercises --prod build")
         dep_repos = [d.split("@")[0] for d in deps]
         missing_dep_checkouts = [d for d in dep_repos if f"vlang-science/{d}" not in ci_src]
