@@ -13,38 +13,38 @@
   </p>
   <p>
     <a href="https://github.com/vlang-science/vsl/actions/workflows/ci.yml">
-      <img src="https://github.com/vlang-science/vsl/actions/workflows/ci.yml/badge.svg?branch=main" alt="VSL CI">
+      <img src="https://img.shields.io/github/actions/workflow/status/vlang-science/vsl/ci.yml?branch=main&style=flat&logo=github&label=vsl" alt="VSL CI">
     </a>
     <a href="https://github.com/vlang-science/vtl/actions/workflows/ci.yml">
-      <img src="https://github.com/vlang-science/vtl/actions/workflows/ci.yml/badge.svg?branch=main" alt="VTL CI">
+      <img src="https://img.shields.io/github/actions/workflow/status/vlang-science/vtl/ci.yml?branch=main&style=flat&logo=github&label=vtl" alt="VTL CI">
     </a>
     <a href="https://github.com/vlang-science/vql/actions/workflows/ci.yml">
-      <img src="https://github.com/vlang-science/vql/actions/workflows/ci.yml/badge.svg?branch=main" alt="VQL CI">
+      <img src="https://img.shields.io/github/actions/workflow/status/vlang-science/vql/ci.yml?branch=main&style=flat&logo=github&label=vql" alt="VQL CI">
     </a>
     <a href="https://github.com/vlang-science/vpqc/actions/workflows/ci.yml">
-      <img src="https://github.com/vlang-science/vpqc/actions/workflows/ci.yml/badge.svg?branch=main" alt="VPQC CI">
+      <img src="https://img.shields.io/github/actions/workflow/status/vlang-science/vpqc/ci.yml?branch=main&style=flat&logo=github&label=vpqc" alt="VPQC CI">
     </a>
     <a href="https://github.com/vlang-science/langchainv/actions/workflows/ci.yml">
-      <img src="https://github.com/vlang-science/langchainv/actions/workflows/ci.yml/badge.svg?branch=main" alt="LangChainV CI">
+      <img src="https://img.shields.io/github/actions/workflow/status/vlang-science/langchainv/ci.yml?branch=main&style=flat&logo=github&label=langchainv" alt="LangChainV CI">
     </a>
     <br>
     <a href="https://github.com/vlang-science/vdl/actions/workflows/ci.yml">
-      <img src="https://github.com/vlang-science/vdl/actions/workflows/ci.yml/badge.svg?branch=main" alt="VDL CI">
+      <img src="https://img.shields.io/github/actions/workflow/status/vlang-science/vdl/ci.yml?branch=main&style=flat&logo=github&label=vdl" alt="VDL CI">
     </a>
     <a href="https://github.com/vlang-science/vsciml/actions/workflows/ci.yml">
-      <img src="https://github.com/vlang-science/vsciml/actions/workflows/ci.yml/badge.svg?branch=main" alt="VSciML CI">
+      <img src="https://img.shields.io/github/actions/workflow/status/vlang-science/vsciml/ci.yml?branch=main&style=flat&logo=github&label=vsciml" alt="VSciML CI">
     </a>
     <a href="https://github.com/vlang-science/studio/actions/workflows/ci.yml">
-      <img src="https://github.com/vlang-science/studio/actions/workflows/ci.yml/badge.svg?branch=main" alt="Studio CI">
+      <img src="https://img.shields.io/github/actions/workflow/status/vlang-science/studio/ci.yml?branch=main&style=flat&logo=github&label=studio" alt="Studio CI">
     </a>
     <a href="https://github.com/vlang-science/science-mcp/actions/workflows/ci.yml">
-      <img src="https://github.com/vlang-science/science-mcp/actions/workflows/ci.yml/badge.svg?branch=main" alt="Science MCP CI">
+      <img src="https://img.shields.io/github/actions/workflow/status/vlang-science/science-mcp/ci.yml?branch=main&style=flat&logo=github&label=science-mcp" alt="Science MCP CI">
     </a>
     <a href="https://github.com/vlang-science/vsim/actions/workflows/ci.yml">
-      <img src="https://github.com/vlang-science/vsim/actions/workflows/ci.yml/badge.svg?branch=main" alt="VSim CI">
+      <img src="https://img.shields.io/github/actions/workflow/status/vlang-science/vsim/ci.yml?branch=main&style=flat&logo=github&label=vsim" alt="VSim CI">
     </a>
     <a href="https://github.com/vlang-science/llama.v/actions/workflows/ci.yml">
-      <img src="https://github.com/vlang-science/llama.v/actions/workflows/ci.yml/badge.svg?branch=main" alt="llama.v CI">
+      <img src="https://img.shields.io/github/actions/workflow/status/vlang-science/llama.v/ci.yml?branch=main&style=flat&logo=github&label=llama.v" alt="llama.v CI">
     </a>
   </p>
   <p>
