@@ -30,7 +30,7 @@ jobs:
       - name: Setup V
         uses: vlang/setup-v@39e85ebb450a46c4411a8c23f3fd241e354bdc62
         with:
-          version: weekly.2026.50
+          version: d2b01321dec1f438454c0f9cd3c19784381e1564
 
       - name: Validate V script formatting and run standards check
         run: |

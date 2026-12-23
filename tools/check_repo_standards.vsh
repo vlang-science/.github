@@ -12,7 +12,7 @@ const pinned_v_sha = '60dc7622e6bc12996707172281b0e2dc8ee8445a'
 const allowed_v_shas = [
 	pinned_v_sha,
 	'2ff4c3d01a9ea175e91a617c0330681a184a3760', // V 0.5.3 vlib/mcp skills commit (science-mcp)
-	'weekly.2026.50', // Prebuilt V 0.5.3 weekly release (2026-12-10)
+	'd2b01321dec1f438454c0f9cd3c19784381e1564', // V 0.5.3 post-unsafe-nil vc sync commit
 ]
 const std_labels = ['bug', 'documentation', 'enhancement', 'good first issue', 'help wanted']
 
