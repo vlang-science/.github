@@ -12,6 +12,7 @@ const pinned_v_sha = '60dc7622e6bc12996707172281b0e2dc8ee8445a'
 const allowed_v_shas = [
 	pinned_v_sha,
 	'2ff4c3d01a9ea175e91a617c0330681a184a3760', // V 0.5.3 vlib/mcp skills commit (science-mcp)
+	'weekly.2026.50', // Prebuilt V 0.5.3 weekly release (2026-12-10)
 ]
 const std_labels = ['bug', 'documentation', 'enhancement', 'good first issue', 'help wanted']
 
@@ -103,28 +104,51 @@ struct VModData {
 
 fn parse_vmod(vmod_text string) VModData {
 	mut fields := map[string]string{}
-	mut field_re := regex.regex_opt(r"^\s*(name|description|version|license|repo_url)\s*:\s*'([^']*)'") or {
-		panic(err)
-	}
-	for line in vmod_text.split_into_lines() {
-		if field_re.matches_string(line) {
-			key := field_re.get_group_by_id(line, 0)
-			val := field_re.get_group_by_id(line, 1)
-			fields[key] = val
+	valid_keys := ['name', 'description', 'version', 'license', 'repo_url']
+	for raw_line in vmod_text.split_into_lines() {
+		line := raw_line.trim_space()
+		colon_idx := line.index_(':')
+		if colon_idx <= 0 {
+			continue
+		}
+		key := line[..colon_idx].trim_space()
+		if key !in valid_keys {
+			continue
+		}
+		val_part := line[colon_idx + 1..].trim_space()
+		if val_part.len >= 2 && val_part.starts_with("'") {
+			end_q := val_part.index_after_("'", 1)
+			if end_q > 0 {
+				fields[key] = val_part[1..end_q]
+			}
 		}
 	}
 	mut deps := []string{}
-	mut deps_re := regex.regex_opt(r'dependencies\s*:\s*\[([^\]]*)\]') or { panic(err) }
-	deps_re.flag = regex.f_ms
-	start, end := deps_re.find(vmod_text)
-	if start >= 0 && end > start {
-		inner := deps_re.get_group_by_id(vmod_text[start..end], 0)
-		mut q_re := regex.regex_opt(r"'([^']+)'") or { panic(err) }
-		for m in q_re.find_all_str(inner) {
-			if m.len >= 2 {
-				deps << m[1..m.len - 1]
+	mut pos := 0
+	for {
+		idx := vmod_text.index_after_('dependencies', pos)
+		if idx < 0 {
+			break
+		}
+		after_key := vmod_text[idx + 'dependencies'.len..].trim_left(' \t\r\n')
+		if !after_key.starts_with(':') {
+			pos = idx + 'dependencies'.len
+			continue
+		}
+		after_colon := after_key[1..].trim_left(' \t\r\n')
+		if after_colon.starts_with('[') {
+			close_idx := after_colon.index_(']')
+			if close_idx >= 0 {
+				inner := after_colon[1..close_idx]
+				mut q_re := regex.regex_opt(r"'([^']+)'") or { panic(err) }
+				for m in q_re.find_all_str(inner) {
+					if m.len >= 2 {
+						deps << m[1..m.len - 1]
+					}
+				}
 			}
 		}
+		break
 	}
 	return VModData{
 		fields:       fields
@@ -410,11 +434,23 @@ fn check_v_module(mut report RepoReport, root string, run_local_gates bool) {
 	danger_core := os.join_path(root, '.github', 'danger', 'danger-core.mjs')
 	if os.exists(danger_core) {
 		dc_src := read_text(danger_core)
-		mut known_re := regex.regex_opt(r'knownTopLevelDirs\s*:\s*\[([^\]]+)\]') or { panic(err) }
-		known_re.flag = regex.f_ms
-		start, end := known_re.find(dc_src)
-		if start >= 0 && end > start {
-			inner := known_re.get_group_by_id(dc_src[start..end], 0)
+		mut found_known := false
+		mut inner := ''
+		kidx := dc_src.index_('knownTopLevelDirs')
+		if kidx >= 0 {
+			after_k := dc_src[kidx + 'knownTopLevelDirs'.len..].trim_left(' \t\r\n')
+			if after_k.starts_with(':') {
+				after_c := after_k[1..].trim_left(' \t\r\n')
+				if after_c.starts_with('[') {
+					cidx := after_c.index_(']')
+					if cidx >= 0 {
+						found_known = true
+						inner = after_c[1..cidx]
+					}
+				}
+			}
+		}
+		if found_known {
 			mut q_re := regex.regex_opt(r"'([^']+)'") or { panic(err) }
 			mut known := map[string]bool{}
 			for m in q_re.find_all_str(inner) {
@@ -492,9 +528,8 @@ fn check_v_module(mut report RepoReport, root string, run_local_gates bool) {
 		for line in read_text(w).split_into_lines() {
 			s, e := any_action_re.find(line)
 			if s >= 0 && e > s {
-				sub := line[s..e]
-				action := any_action_re.get_group_by_id(sub, 0)
-				ref := any_action_re.get_group_by_id(sub, 1)
+				action := any_action_re.get_group_by_id(line, 0)
+				ref := any_action_re.get_group_by_id(line, 1)
 				if !sha40_re.matches_string(ref) {
 					unpinned_actions << '${wname}:${action}@${ref}'
 				}
