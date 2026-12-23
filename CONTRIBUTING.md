@@ -54,8 +54,8 @@ v fmt -verify <changed_files>
 Every public declaration (`pub fn`, `pub struct`, `pub interface`, `pub enum`, `pub type`, `pub const`) outside tests, examples, benchmarks, and C bindings must have an immediate `//` doc comment directly above it:
 
 ```bash
-python3 tools/audit_public_docs.py --summary
-# Note: in langchainv, use: python3 scripts/audit_public_docs.py --summary
+v run tools/audit_public_docs.vsh --summary
+# Note: in langchainv, use: v run scripts/audit_public_docs.vsh --summary
 # Expected: missing_public_docs=0
 ```
 

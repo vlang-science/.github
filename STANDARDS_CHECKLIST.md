@@ -14,12 +14,12 @@
 
 | Area | `vsl` Pattern | `vtl` Pattern | Canonical Org Standard |
 |---|---|---|---|
-| **Lint & Docs Gate** | `v-lint.yml` (`V Lint Gate`: `changes` + `audit_public_docs.py` + `bash -n bin/test` + `v fmt -verify` + `v check-md`) | `docs-check.yml` (`Docs Check` + `vsl` checkout for `v check-md`) + `fmt-check` in `ci.yml` | **Unified `.github/workflows/v-lint.yml`** exposing job **`V Lint Gate`** with `changes` path filter, `audit_public_docs.py --summary`, `bash -n bin/test`, `v fmt -verify`, AND sibling `vlang-science/*` dependency checkouts before `v check-md -hide-warnings`. |
+| **Lint & Docs Gate** | `v-lint.yml` (`V Lint Gate`: `changes` + `audit_public_docs.vsh` + `bash -n bin/test` + `v fmt -verify` + `v check-md`) | `docs-check.yml` (`Docs Check` + `vsl` checkout for `v check-md`) + `fmt-check` in `ci.yml` | **Unified `.github/workflows/v-lint.yml`** exposing job **`V Lint Gate`** with `changes` path filter, `audit_public_docs.vsh --summary`, `bash -n bin/test`, `v fmt -verify`, AND sibling `vlang-science/*` dependency checkouts before `v check-md -hide-warnings`. |
 | **CI Gate & Path Filtering** | `changes` job + matrix + `CI Gate` (`ci-gate` `if: always()`) | `changes` job + `shellcheck` + matrix + `CI Gate` (`ci-gate` `if: always()`) | **`ci.yml` with `changes` + `CI Gate`** (`if: always()`), pinned `actions/checkout` SHA (`v7`) & pinned `vlang/setup-v` (`60dc7622e6bc12996707172281b0e2dc8ee8445a`), `default` + `--prod` builds, NO `systemd-run` inside GitHub Actions. |
 | **Static/Repo Hygiene Linters** | `.mega-linter.yml`, `mega-linter.yml`, `.devskim.json`, `.cspell.json`, `.markdownlint.json`, `.shellcheckrc`, `lychee.toml`, `zizmor.yml`, `dependabot.yml`, `FUNDING.yml` | `.shellcheckrc`, `FUNDING.yml` | **Standard baseline:** `.editorconfig`, `.gitattributes`, `.gitignore`, `.github/dependabot.yml`, `.github/FUNDING.yml`, `.github/zizmor.yml`, `.markdownlint.json`, `.shellcheckrc`, `.devskim.json`, `.mega-linter.yml` + `mega-linter.yml` (adapted without `vsl`-specific GSL link script). |
 | **Security Policy** | Local `SECURITY.md` + PVR enabled | Relies on org `.github/SECURITY.md`; PVR disabled | **Local `SECURITY.md`** tailored to repo domain boundaries + **Private Vulnerability Reporting (PVR) enabled** on GitHub. |
 | **Maintainers & Changelog** | Missing `MAINTAINERS.md`, `CHANGELOG.md`, `CITATION.cff` | Missing `MAINTAINERS.md`, `CHANGELOG.md`, `CITATION.cff` | **Mandatory `MAINTAINERS.md`, `CHANGELOG.md`, and `CITATION.cff`** across every scientific/library repo (`vsl`/`vtl` backfill tracked post-`c151be4b`). |
-| **Developer Task Runner** | `bin/test`, `bin/test-windows` | `bin/test` | **Mandatory `bin/test`** (sequential single-package runner with `--prod`, `--stats`, `--skip-examples`, `--examples-only`, `--help`) + **canonical `Makefile`** delegating cleanly to `bin/test`, `audit_public_docs.py`, `v fmt`, `v check-md`, `node --test`. |
+| **Developer Task Runner** | `bin/test`, `bin/test-windows` | `bin/test` | **Mandatory `bin/test`** (sequential single-package runner with `--prod`, `--stats`, `--skip-examples`, `--examples-only`, `--help`) + **canonical `Makefile`** delegating cleanly to `bin/test`, `audit_public_docs.vsh`, `v fmt`, `v check-md`, `node --test`. |
 | **Logo Asset Directory** | `static/vsl-logo.svg` | `static/vtl-logo.svg` | **Canonical `assets/<repo>-logo.svg` + `assets/<repo>-logo.png`** (transparent background, verified on light & dark themes, mirrored in `vlang-science/.github/assets/`; `vsl`/`vtl` keep `static/` links working). |
 
 ---
@@ -73,7 +73,7 @@ Every V library repository MUST contain at root:
   - Accurate `v install` instructions (`v install <repo>` or `v install https://github.com/vlang-science/<repo>`).
   - Packages/capabilities table + valid `v` quick-start snippet (or `v ignore` only when intentionally illustrative).
 - [ ] **3.4 Verification, Benchmarks & Contributors/License:**
-  - Exact local verification commands (`./bin/test`, `audit_public_docs.py --summary`, `node --test .github/danger/dangerfile.test.mjs`).
+  - Exact local verification commands (`./bin/test`, `audit_public_docs.vsh --summary`, `node --test .github/danger/dangerfile.test.mjs`).
   - Reproducible benchmark summary linking `benchmarks/RESULTS.md`.
   - Community acknowledgements (where external prior art exists) and MIT license link.
 
@@ -84,7 +84,7 @@ Every V library repository MUST contain at root:
 - [ ] **4.1 `docs/ARCHITECTURE.md`** — Ecosystem DAG placement, module/package boundaries, layout/memory/safety invariants.
 - [ ] **4.2 `docs/adr/`** — Architecture Decision Records (at least linking or mirroring relevant org ADRs `ADR-001`..`ADR-009` plus repo-local ADRs).
 - [ ] **4.3 `examples/`** — `examples/README.md` index + **at least 2 runnable `examples/<name>/main.v` programs**, all compiled and executed by `bin/test` (unless `--skip-examples`).
-- [ ] **4.4 `benchmarks/`** — `benchmarks/README.md`, `benchmarks/RESULTS.md` (with hardware, V commit, C compiler, `-prod` flags, single-core pinning, comparator versions), `<repo>_bench.v`, and cross-language reference runner (`benchmarks/run_benchmarks.py` or equivalent).
+- [ ] **4.4 `benchmarks/`** — `benchmarks/README.md`, `benchmarks/RESULTS.md` (with hardware, V commit, C compiler, `-prod` flags, single-core pinning, comparator versions), `<repo>_bench.v`, and cross-language reference runner (`benchmarks/run_benchmarks.vsh` or equivalent).
 
 ---
 
@@ -94,7 +94,7 @@ Every V library repository MUST contain at root:
   - Supports `--prod`, `--stats`, `--skip-examples`, `--examples-only`, `--help`.
   - Runs packages **sequentially** one at a time (`VJOBS=1`, `-no-parallel -cc gcc`) from parent `$VMODULES` directory to avoid OOM.
   - Cleans temporary test binaries after completion.
-- [ ] **5.2 `tools/audit_public_docs.py`** (`scripts/audit_public_docs.py` in `langchainv` because `langchainv/tools/` is a V package) — `--summary` outputs `missing_public_docs=0` and exits `0`.
+- [ ] **5.2 `tools/audit_public_docs.vsh`** (`scripts/audit_public_docs.vsh` in `langchainv` because `langchainv/tools/` is a V package) — `--summary` outputs `missing_public_docs=0` and exits `0`.
 - [ ] **5.3 `Makefile`** — Standard convenience targets (`test`, `test-prod`, `fmt-verify`, `check-md`, `audit-docs`, `danger-test`, `check`) delegating to `bin/test` and repo scripts without bypassing `flock`/`systemd-run` instructions.
 - [ ] **5.4 Editor & Git Hygiene:**
   - `.editorconfig` (UTF-8, LF, tabs for `*.{v,js,css}`, 2 spaces for `*.{yml,yaml}`, `max_line_length = 100` for `*.md`).
@@ -116,7 +116,7 @@ Every V library repository MUST contain at root:
   - `## Linked Issue` with `Closes #` and DangerJS guidance comment.
   - `## Summary`
   - `## Architecture & Module Placement` checklist tailored to the repo's boundaries.
-  - `## Verification Checklist` (`v fmt -verify`, `audit_public_docs.py --summary`, `bin/test`, `v check-md`, benchmarks/safety tests).
+  - `## Verification Checklist` (`v fmt -verify`, `audit_public_docs.vsh --summary`, `bin/test`, `v check-md`, benchmarks/safety tests).
 
 ---
 
@@ -147,7 +147,7 @@ Every V library repository MUST contain at root:
 - [ ] **8.2 `.github/workflows/v-lint.yml`**:
   - `changes` job + `docs` job + `fmt` job + final **`v-lint-gate`** job named **`V Lint Gate`** (`if: always()`).
   - Checks out sibling `vlang-science/*` dependencies before running `v check-md -hide-warnings` so non-`ignore` V snippets compile cleanly.
-  - Runs `python3 tools/audit_public_docs.py --root <repo> --summary` (`scripts/` in `langchainv`), `bash -n <repo>/bin/test`, `v -no-parallel fmt -verify`.
+  - Runs `v run tools/audit_public_docs.vsh --root <repo> --summary` (`scripts/` in `langchainv`), `bash -n <repo>/bin/test`, `v -no-parallel fmt -verify`.
 - [ ] **8.3 `.github/workflows/mega-linter.yml`** (recommended, paired with `.mega-linter.yml`, `APPLY_FIXES: none`, `permissions: contents: read`).
 
 ---
@@ -169,10 +169,10 @@ Every V library repository MUST contain at root:
 
 | Repository | Validated Exception | Rationale |
 |---|---|---|
-| **`vpqc`** | `dependencies: []`, `libcrypto_count=0`, `tools/check_isolation.py`, `tools/verify_cryptography.py`, `experimental`/`draft` isolation of `hpke`/`hybrid`/`envelope`, `docs/EXPERT_REVIEW_GATE.md` | Strict cryptographic TCB isolation (`ADR-004`, `ADR-009`). |
-| **`langchainv`** | Public doc auditor lives at `scripts/audit_public_docs.py` instead of `tools/audit_public_docs.py` | `langchainv/tools/` is an existing V module package (`ADR-006`). |
+| **`vpqc`** | `dependencies: []`, `libcrypto_count=0`, `tools/check_isolation.vsh`, `tools/verify_cryptography.py`, `experimental`/`draft` isolation of `hpke`/`hybrid`/`envelope`, `docs/EXPERT_REVIEW_GATE.md` | Strict cryptographic TCB isolation (`ADR-004`, `ADR-009`). |
+| **`langchainv`** | Public doc auditor lives at `scripts/audit_public_docs.vsh` instead of `tools/audit_public_docs.vsh` | `langchainv/tools/` is an existing V module package (`ADR-006`). |
 | **`science-mcp`** | `v.mod` `name: 'science_mcp'`, documented `~/.vmodules/science_mcp -> ~/.vmodules/science-mcp` symlink, zero default `run_shell` / `eval_v_code` | V module identifiers disallow `-`; safety boundary (`ADR-008`). |
 | **`studio`** | Default `SandboxPolicy` (`allow_shell=false`, `allow_network=false`, `allow_arbitrary_codegen=false`), zero `vpqc` runtime secret dependencies | Public/notebook execution safety (`ADR-008`). |
 | **`vsim`** | Default `DeploymentMode.simulation_only`, paired `hardware_d_` / `hardware_notd_vsim_allow_hardware_actuation.v` | Physical robotics actuation safety (`ADR-008`). |
 | **`vsl` / `vtl`** | Legacy `static/<repo>-logo.svg` paths preserved alongside `assets/` standardization; `vtl` uses `docs-check.yml` (`Docs Check`) and `tools/check_paired_release.py` | Backwards compatibility with external links and lockstep `vsl`↔`vtl` release gating. |
-| **`.github` / `vlang-science.github.io`** | Non-V-module repos exempt from `v.mod`, `bin/test`, `audit_public_docs.py`, and `v-lint.yml`; Portal requires `npm run build`, `check:links`, `check:browser` (light+dark WCAG 2.2 AA). | Different artifact type (org profile/templates vs Astro 5 website). |
+| **`.github` / `vlang-science.github.io`** | Non-V-module repos exempt from `v.mod`, `bin/test`, `audit_public_docs.vsh`, and `v-lint.yml`; Portal requires `npm run build`, `check:links`, `check:browser` (light+dark WCAG 2.2 AA). | Different artifact type (org profile/templates vs Astro 5 website). |

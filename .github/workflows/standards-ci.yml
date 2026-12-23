@@ -27,10 +27,15 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Validate Python tools syntax
+      - name: Setup V
+        uses: vlang/setup-v@39e85ebb450a46c4411a8c23f3fd241e354bdc62
+        with:
+          version: d2b01321dec1f438454c0f9cd3c19784381e1564
+
+      - name: Validate V script formatting and run standards check
         run: |
-          python3 -m py_compile tools/check_repo_standards.py templates/audit_public_docs.py
-          python3 tools/check_repo_standards.py --repo . --repo-type dot-github --format text
+          v -no-parallel fmt -verify tools/check_repo_standards.vsh templates/audit_public_docs.vsh
+          v run tools/check_repo_standards.vsh --repo . --repo-type dot-github --format text --strict
 
       - name: Validate JS templates syntax
         run: |
