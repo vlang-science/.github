@@ -17,6 +17,6 @@ Closes #
 
 ## Verification Checklist
 - [ ] `v fmt -verify` passes on changed `.v` files
-- [ ] Public doc audit reports `missing_public_docs=0` (`tools/audit_public_docs.py` or `scripts/audit_public_docs.py`)
+- [ ] Public doc audit reports `missing_public_docs=0` (`tools/audit_public_docs.vsh` or `scripts/audit_public_docs.vsh`)
 - [ ] Targeted `v test` passes locally (one failure mode per `fn test_*`, no chained `or { return }` blocks)
 - [ ] Documentation / examples / honest maturity labels updated where public behavior changed

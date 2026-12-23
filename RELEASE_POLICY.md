@@ -29,5 +29,5 @@ A release tag (`vX.Y.Z`) MAY ONLY be published from a green `main` branch after:
 1. All CI checks (`CI Gate`, `V Lint Gate`, `Danger PR checks`) are 100% green.
 2. Public documentation completeness passes (`missing_public_docs=0`).
 3. `CHANGELOG.md` and `v.mod` versions/pins are synchronized.
-4. Security/isolation checks pass (`vpqc`: `check_isolation.py`, `verify_cryptography.py`, `libcrypto_count=0`, `dudect`; `studio`/`science-mcp`/`vsim`: sandbox/interlock tests).
+4. Security/isolation checks pass (`vpqc`: `check_isolation.vsh`, `verify_cryptography.py`, `libcrypto_count=0`, `dudect`; `studio`/`science-mcp`/`vsim`: sandbox/interlock tests).
 5. Maturity claims match verified reality (`hardware-unverified` GPU drivers and `draft/unaudited` crypto constructions disclosed transparently).
