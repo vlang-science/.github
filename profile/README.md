@@ -311,7 +311,7 @@
 ### Ecosystem Dependency DAG
 
 ```text
-                    V 0.5.3 Stdlib (crypto.*, x.crypto.*, mcp, x.dataframe, x.json2, net.http, sync.*, compress.*)
+                    V 0.5.3 Stdlib (crypto.*, x.crypto.*, mcp, json2, simd, x.secret, x.lsh, x.dataframe, net.http, sync.*, compress.*)
                       │               │                    │
        ┌──────────────┤               │                    │
        ▼              ▼               ▼                    ▼

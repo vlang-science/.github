@@ -15,7 +15,7 @@
 | Area | `vsl` Pattern | `vtl` Pattern | Canonical Org Standard |
 |---|---|---|---|
 | **Lint & Docs Gate** | `v-lint.yml` (`V Lint Gate`: `changes` + `audit_public_docs.vsh` + `bash -n bin/test` + `v fmt -verify` + `v check-md`) | `docs-check.yml` (`Docs Check` + `vsl` checkout for `v check-md`) + `fmt-check` in `ci.yml` | **Unified `.github/workflows/v-lint.yml`** exposing job **`V Lint Gate`** with `changes` path filter, `audit_public_docs.vsh --summary`, `bash -n bin/test`, `v fmt -verify`, AND sibling `vlang-science/*` dependency checkouts before `v check-md -hide-warnings`. |
-| **CI Gate & Path Filtering** | `changes` job + matrix + `CI Gate` (`ci-gate` `if: always()`) | `changes` job + `shellcheck` + matrix + `CI Gate` (`ci-gate` `if: always()`) | **`ci.yml` with `changes` + `CI Gate`** (`if: always()`), pinned `actions/checkout` SHA (`v7`) & pinned `vlang/setup-v` (`60dc7622e6bc12996707172281b0e2dc8ee8445a`), `default` + `--prod` builds, NO `systemd-run` inside GitHub Actions. |
+| **CI Gate & Path Filtering** | `changes` job + matrix + `CI Gate` (`ci-gate` `if: always()`) | `changes` job + `shellcheck` + matrix + `CI Gate` (`ci-gate` `if: always()`) | **`ci.yml` with `changes` + `CI Gate`** (`if: always()`), pinned `actions/checkout` SHA (`v7`) & pinned `vlang/setup-v` (`d339825c9603448b2cbff630078ffc2b746d5269`), `default` + `--prod` builds, NO `systemd-run` inside GitHub Actions. |
 | **Static/Repo Hygiene Linters** | `.mega-linter.yml`, `mega-linter.yml`, `.devskim.json`, `.cspell.json`, `.markdownlint.json`, `.shellcheckrc`, `lychee.toml`, `zizmor.yml`, `dependabot.yml`, `FUNDING.yml` | `.shellcheckrc`, `FUNDING.yml` | **Standard baseline:** `.editorconfig`, `.gitattributes`, `.gitignore`, `.github/dependabot.yml`, `.github/FUNDING.yml`, `.github/zizmor.yml`, `.markdownlint.json`, `.shellcheckrc`, `.devskim.json`, `.mega-linter.yml` + `mega-linter.yml` (adapted without `vsl`-specific GSL link script). |
 | **Security Policy** | Local `SECURITY.md` + PVR enabled | Relies on org `.github/SECURITY.md`; PVR disabled | **Local `SECURITY.md`** tailored to repo domain boundaries + **Private Vulnerability Reporting (PVR) enabled** on GitHub. |
 | **Maintainers & Changelog** | Missing `MAINTAINERS.md`, `CHANGELOG.md`, `CITATION.cff` | Missing `MAINTAINERS.md`, `CHANGELOG.md`, `CITATION.cff` | **Mandatory `MAINTAINERS.md`, `CHANGELOG.md`, and `CITATION.cff`** across every scientific/library repo (`vsl`/`vtl` backfill tracked post-`c151be4b`). |
@@ -139,7 +139,7 @@ Every V library repository MUST contain at root:
 - [ ] **8.1 `.github/workflows/ci.yml`**:
   - `permissions: contents: read`, `concurrency` with `cancel-in-progress: ${{ github.event_name == 'pull_request' }}`.
   - `changes` job skipping heavy test matrix on docs-only PRs while keeping `CI Gate` green.
-  - All GitHub Actions pinned by commit SHA (`actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7`, `vlang/setup-v@39e85ebb450a46c4411a8c23f3fd241e354bdc62` with `version: 60dc7622e6bc12996707172281b0e2dc8ee8445a`).
+  - All GitHub Actions pinned by commit SHA (`actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7`, `vlang/setup-v@39e85ebb450a46c4411a8c23f3fd241e354bdc62` with `version: d339825c9603448b2cbff630078ffc2b746d5269`).
   - Explicit checkout of all `v.mod` sibling `vlang-science/*` dependencies at pinned `@v<tag>` into `~/.vmodules/`.
   - Exercises both `default` and `--prod` modes via `./bin/test` + differential/benchmark smoke.
   - **Zero `systemd-run`** inside GitHub Actions workflows.
@@ -147,7 +147,7 @@ Every V library repository MUST contain at root:
 - [ ] **8.2 `.github/workflows/v-lint.yml`**:
   - `changes` job + `docs` job + `fmt` job + final **`v-lint-gate`** job named **`V Lint Gate`** (`if: always()`).
   - Checks out sibling `vlang-science/*` dependencies before running `v check-md -hide-warnings` so non-`ignore` V snippets compile cleanly.
-  - Runs `v run tools/audit_public_docs.vsh --root <repo> --summary` (`scripts/` in `langchainv`), `bash -n <repo>/bin/test`, `v -no-parallel fmt -verify`.
+  - Runs `v run tools/audit_public_docs.vsh --root <repo> --summary` (`scripts/` in `langchainv`), `bash -n <repo>/bin/test`, `v -no-parallel fmt -verify`, and `v vet -u` where applicable.
 - [ ] **8.3 `.github/workflows/mega-linter.yml`** (recommended, paired with `.mega-linter.yml`, `APPLY_FIXES: none`, `permissions: contents: read`).
 
 ---

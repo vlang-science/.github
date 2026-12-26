@@ -27,7 +27,7 @@ Thank you for your interest in contributing to **Vlang Science** (`https://githu
 
 ## 2. Clean Module Placement, Stdlib Reuse & Safety Boundaries
 
-- **Reuse V `0.5.3+` Stdlib (`vlib`):** Inspect `vlib` (`mcp`, `x.dataframe`, `encoding.csv`, `compress.{zstd,snappy}`, `x.json2`, `net.http`, `sync`, `crypto.*`, `x.crypto.*`) before adding external dependencies or custom parsers.
+- **Reuse V `0.5.3+` Stdlib (`vlib`):** Inspect `vlib` (`json2`, `mcp`, `simd`, `arena`, `intern`, `x.secret`, `x.lsh`, `x.httpreplay`, `x.dataframe`, `encoding.csv`, `compress.{zstd,snappy}`, `net.http`, `sync`, `crypto.*`, `x.crypto.*`) before adding external dependencies or custom parsers. Avoid the removed `json` module and use top-level `import json2` and `os.exec` instead of deprecated `os.execute`.
 - **VSL (`vlang-science/vsl`):** Numerical foundations (`blas/`, `lapack/`, `la/`, `fun/`, `ode/`, `signal/`, `ndimage/`, `ml/`, `compute/`). `dependencies: []`.
 - **VTL (`vlang-science/vtl`):** Strided `Tensor[T]`, `autograd/`, `nn/`, quantization, `.npy`/`.npz`/`Safetensors`, datasets (`dependencies: ['vsl@v...']`).
 - **VQL (`vlang-science/vql`):** Pure-V quantum circuits, OOM-guarded simulators, QIS, algorithms, QEC (`dependencies: []` core).
@@ -45,9 +45,10 @@ Thank you for your interest in contributing to **Vlang Science** (`https://githu
 
 ## 3. Coding, Documentation & Testing Standards
 
-### Formatting (`v fmt`)
+### Formatting & Static Checks (`v fmt` / `v vet -u`)
 ```bash
 v fmt -verify <changed_files>
+v vet -u <changed_files>
 ```
 
 ### Public Doc Comments
