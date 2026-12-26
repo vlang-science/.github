@@ -30,11 +30,12 @@ jobs:
       - name: Setup V
         uses: vlang/setup-v@39e85ebb450a46c4411a8c23f3fd241e354bdc62
         with:
-          version: d2b01321dec1f438454c0f9cd3c19784381e1564
+          version: d339825c9603448b2cbff630078ffc2b746d5269
 
       - name: Validate V script formatting and run standards check
         run: |
           v -no-parallel fmt -verify tools/check_repo_standards.vsh templates/audit_public_docs.vsh
+          v vet -u tools/check_repo_standards.vsh templates/audit_public_docs.vsh
           v run tools/check_repo_standards.vsh --repo . --repo-type dot-github --format text --strict
 
       - name: Validate JS templates syntax

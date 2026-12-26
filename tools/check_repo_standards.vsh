@@ -6,13 +6,14 @@
 // vlang-science/vsl, vlang-science/vtl, and vlang-science/.github).
 import os
 import regex
-import x.json2
+import json2
 
-const pinned_v_sha = '60dc7622e6bc12996707172281b0e2dc8ee8445a'
+const pinned_v_sha = 'd339825c9603448b2cbff630078ffc2b746d5269'
 const allowed_v_shas = [
 	pinned_v_sha,
-	'2ff4c3d01a9ea175e91a617c0330681a184a3760', // V 0.5.3 vlib/mcp skills commit (science-mcp)
 	'd2b01321dec1f438454c0f9cd3c19784381e1564', // V 0.5.3 post-unsafe-nil vc sync commit
+	'2ff4c3d01a9ea175e91a617c0330681a184a3760', // V 0.5.3 vlib/mcp skills commit (science-mcp)
+	'60dc7622e6bc12996707172281b0e2dc8ee8445a', // legacy V 0.5.3 baseline
 ]
 const std_labels = ['bug', 'documentation', 'enhancement', 'good first issue', 'help wanted']
 
